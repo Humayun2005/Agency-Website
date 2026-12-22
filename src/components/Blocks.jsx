@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gallery, packages, reviews, services, site } from '../data.js'
 import { clamp, reducedMotion, useScrollFrame } from '../hooks.js'
-import { Arrow, Eyebrow, Hi, Reveal, Tabs, Words } from './ui.jsx'
+import { arts } from './Art.jsx'
+import { Arrow, Eyebrow, Reveal, Tabs, Words } from './ui.jsx'
 
 const cols = { 2: '', 3: 'xl:grid-cols-3', 4: 'xl:grid-cols-4' }
 
@@ -23,18 +24,85 @@ export function Packages({ tabs = Object.keys(packages), title, intro, eyebrow }
   )
 }
 
-function Pack({ p }) {
+const orderLink = (p) => `/contact?package=${encodeURIComponent(`${p.name} (${p.price})`)}`
+
+/* Price, feature list and "show all", shared by the cards and the left/right rows */
+function PackInfo({ p, wide }) {
   const [all, setAll] = useState(false)
   const items = all ? p.items : p.items.slice(0, 8)
   return (
-    <article className="flex flex-col p-7 rounded-box glass transition-colors duration-300 hover:border-accent hover:bg-accent/8">
-      <h3>{p.name}</h3>
+    <>
       <p className="my-3.5 text-[clamp(46px,4vw,70px)] leading-[1.1] tracking-[-.04em] text-accent">{p.old && <del className="mr-3 text-[.42em] tracking-normal text-mute">{p.old}</del>}{p.price}</p>
       {p.note && <p className="mb-3 text-[16px] leading-[1.4] text-mute">{p.note}</p>}
-      <ul className="mb-5 pt-4 border-t border-line text-[16px] leading-[1.4]">{items.map((i) => <li key={i} className={`relative py-1.25 pl-6 before:absolute before:left-0.5 before:top-3 before:size-2 before:rounded-full ${/^No /.test(i) ? 'text-mute before:bg-line' : 'before:bg-accent'}`}>{i}</li>)}</ul>
-      {p.items.length > 8 && <button type="button" className="-mt-3 mb-3.5 py-2.5 text-left text-[16px] underline underline-offset-4" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show less' : `Show all ${p.items.length} features`}</button>}
-      <Link className="btn" to={`/contact?package=${encodeURIComponent(`${p.name} (${p.price})`)}`}>Order Now</Link>
-    </article>
+      <ul className={`mb-5 pt-4 border-t border-line text-[16px] leading-[1.4] ${wide ? 'lg:grid lg:grid-cols-2 lg:gap-x-6 lg:text-[17px]' : ''}`}>{items.map((i) => <li key={i} className={`relative py-1.25 pl-6 before:absolute before:left-0.5 before:top-3 before:size-2 before:rounded-full ${/^No /.test(i) ? 'text-mute before:bg-line' : 'before:bg-accent'}`}>{i}</li>)}</ul>
+      {p.items.length > 8 && <button type="button" className="block -mt-3 mb-3.5 py-2.5 text-left text-[16px] underline underline-offset-4" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show less' : `Show all ${p.items.length} features`}</button>}
+    </>
+  )
+}
+
+const Pack = ({ p }) => (
+  <article className="flex flex-col p-7 rounded-box glass transition-colors duration-300 hover:border-accent hover:bg-accent/8">
+    <h3>{p.name}</h3>
+    <PackInfo p={p} />
+    <Link className="btn" to={orderLink(p)}>Order Now</Link>
+  </article>
+)
+
+/* Picture beside a package: { art }, { img }, { site } screenshot, { quad } four samples, { posts } social posts */
+function RowPic({ art, img, site: shot, quad, posts }) {
+  const Art = arts[art]
+  if (Art) return <Art />
+  if (quad) return <div className="grid grid-cols-2 gap-[4%] h-full aspect-square mx-auto">{quad.map((q) => <img key={q} className="size-full min-h-0 object-cover rounded-[18px]" src={q} alt="" loading="lazy" />)}</div>
+  if (shot) return <div className="overflow-hidden h-full rounded-[18px] border border-white/20"><img className="size-full object-cover object-top transition-[object-position] duration-4000 group-hover:object-[50%_35%]" src={shot} alt="" loading="lazy" /></div>
+  if (posts) return (
+    <div className="flex items-center justify-center gap-[5%] h-full">
+      {posts.map((q, i) => (
+        <div key={q} className={`w-[44%] p-[2.4%] rounded-[18px] bg-white text-ink ${i ? 'rotate-3 translate-y-[6%]' : '-rotate-3 -translate-y-[6%]'}`} aria-hidden="true">
+          <div className="flex items-center gap-2 pb-2"><i className="size-6 rounded-full bg-green" /><i className="h-2 w-1/2 rounded-full bg-ink/20" /></div>
+          <img className="w-full aspect-square object-cover rounded-lg" src={q} alt="" loading="lazy" />
+          <div className="flex items-center gap-2 pt-2 text-[18px] leading-none"><span className="text-green">♥</span><i className="h-2 w-2/3 rounded-full bg-ink/20" /></div>
+        </div>
+      ))}
+    </div>
+  )
+  return <img className="size-full object-contain" src={img} alt="" loading="lazy" />
+}
+
+/* Packages as rows: picture left, details right, then the other way round */
+export function PackRows({ k, title, body, tab, pics, rows, ask }) {
+  const items = rows || packages[tab]
+  return (
+    <section className="section" id="packages">
+      <div className="text-center"><Eyebrow>{k}</Eyebrow><Words className={`${head} max-w-[20em] mx-auto`}>{title}</Words><p className="max-w-[80ch] mx-auto mt-4 text-ash">{body}</p></div>
+      {items.map((p, i) => (
+        <article key={p.name} className="grid items-center gap-x-[clamp(28px,6vw,110px)] gap-y-7 mt-[clamp(44px,5.5vw,96px)] sm:grid-cols-2">
+          <Reveal className={`group panel overflow-hidden aspect-4/3 p-[7%] ${i % 2 ? 'sm:order-2' : ''}`}><RowPic {...(p.pic || pics[i])} /></Reveal>
+          <div>
+            <h3 className="text-[clamp(28px,2.9vw,50px)]">{p.name}</h3>
+            {p.price ? <PackInfo p={p} wide /> : <p className="mt-4 mb-6 text-ash">{p.text}</p>}
+            <Link className="btn" to={p.price ? orderLink(p) : ask}>{p.price ? 'Order Now' : 'Get a Quote'}</Link>
+          </div>
+        </article>
+      ))}
+    </section>
+  )
+}
+
+/* Wide picture under the page title: a tilted wall of real work, or one centred picture */
+export function Showcase({ wall, sites, img, art }) {
+  const Art = arts[art]
+  return (
+    <div className="px-gut">
+      <Reveal className={`panel relative overflow-hidden ${wall ? 'h-[clamp(280px,50vw,760px)]' : 'grid place-items-center p-[clamp(20px,3vw,48px)]'}`}>
+        {wall && (
+          <div className={`absolute left-1/2 top-1/2 grid gap-[1.6vw] w-[125%] max-sm:w-[190%] -translate-1/2 -rotate-14 ${sites ? 'grid-cols-4' : 'grid-cols-6'}`}>
+            {wall.map((q) => <img key={q} className={`w-full rounded-[1.2vw] object-cover object-top nth-[even]:translate-y-[12%] ${sites ? 'aspect-6/5' : 'aspect-square'}`} src={q} alt="" />)}
+          </div>
+        )}
+        {img && <img className="max-w-full max-h-[clamp(260px,42vw,620px)] w-auto h-auto" src={img} alt="" />}
+        {Art && <div className="w-full max-w-190"><Art /></div>}
+      </Reveal>
+    </div>
   )
 }
 
@@ -179,20 +247,32 @@ export function Points({ eyebrow, title, text, items }) {
 
 const stepIcon = [2, 3, 1, 4]
 
-export function Steps({ eyebrow, title, items }) {
+/* Full-cycle process: big cards that slide sideways while you scroll past. Touch: a swipeable row. */
+export function Cycle({ title, body, items }) {
+  const track = useRef(null)
+  const ref = useScrollFrame((el) => {
+    const t = track.current
+    if (innerWidth <= 1000 || reducedMotion()) { t.style.transform = ''; return }
+    const p = clamp((innerHeight * 0.8 - el.getBoundingClientRect().top) / (innerHeight * 0.65))
+    t.style.transform = `translate3d(${-p * Math.max(0, t.scrollWidth - el.clientWidth)}px,0,0)`
+  })
   return (
-    <section className="section">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className={head}><Hi>{title}</Hi></h2>
-      <ol className="grid gap-gap mt-8 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map(([t, d], i) => (
-          <Reveal as="li" key={t} className="p-6 rounded-box glass">
-            <div className="flex items-center justify-between"><img className="size-18" src={`/images/step-${stepIcon[i]}.webp`} alt="" loading="lazy" /><b className="font-medium tracking-wide text-accent">STEP {i + 1}</b></div>
-            <h3 className="mt-5 text-[clamp(19px,1.5vw,25px)]">{t}</h3>
-            <p className="mt-2 text-[17px] leading-[1.5] text-ash">{d}</p>
-          </Reveal>
-        ))}
-      </ol>
+    <section className="section px-0 overflow-hidden">
+      <div className="grid gap-x-15 gap-y-5 px-gut lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <Words className="text-[clamp(36px,5.2vw,92px)]">{title}</Words>
+        {body && <p className="text-ash">{body}</p>}
+      </div>
+      <div className="mt-[clamp(28px,3.6vw,60px)] max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory scroll-px-gut scrollbar-none motion-reduce:overflow-x-auto" ref={ref} tabIndex="0" role="region" aria-label="Process steps">
+        <ol className="flex gap-gap w-max px-gut py-1" ref={track}>
+          {items.map(([t, d], i) => (
+            <li key={t} className="flex flex-col snap-start w-[min(430px,82vw)] lg:w-[36vw] lg:max-w-160 p-[clamp(24px,2.8vw,48px)] rounded-card glass">
+              <div className="flex items-start justify-between"><img className="size-[clamp(80px,8vw,130px)]" src={`/images/step-${stepIcon[i]}.webp`} alt="" loading="lazy" /><b className="font-medium tracking-wide text-accent">STEP {i + 1}</b></div>
+              <h3 className="mt-[clamp(20px,2.4vw,40px)] text-[clamp(24px,2.3vw,40px)]">{t}</h3>
+              <p className="mt-3 text-ash">{d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

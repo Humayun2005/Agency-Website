@@ -1,7 +1,7 @@
 import { logoTabs, serviceFaqs, site } from '../data.js'
 import { useTitle } from '../hooks.js'
 import { Btn, Eyebrow, Faq, Hi, Reveal, Words } from '../components/ui.jsx'
-import { Gallery, Packages, Points, Steps, Trust } from '../components/Blocks.jsx'
+import { Cycle, Gallery, PackRows, Points, Showcase, Trust } from '../components/Blocks.jsx'
 import { arts } from '../components/Art.jsx'
 
 const two = 'section grid items-center gap-[clamp(28px,4vw,70px)] sm:grid-cols-2'
@@ -38,8 +38,6 @@ const blocks = {
     </section>
   ),
   gallery: ({ k, title, tabs }) => <Gallery eyebrow={k} title={title} tabs={tabs === 'logos' ? logoTabs : tabs} />,
-  steps: ({ k, title, items }) => <Steps eyebrow={k} title={title} items={items} />,
-  packs: ({ k, title, body, tabs }) => <Packages eyebrow={k} title={title} intro={body} tabs={tabs} />,
   points: ({ k, title, body, items }) => <Points eyebrow={k} title={title} text={body} items={items} />,
   cta: Cta,
 }
@@ -47,18 +45,21 @@ const blocks = {
 export default function Service({ service: s }) {
   useTitle(`${s.name} | Northlane Design Agency`)
   const ask = `/contact?service=${encodeURIComponent(s.name)}`
+  const full = s.name.endsWith('Services') ? s.name : `${s.name} Services`
   return (
     <>
-      <section className={`${two} glow sm:grid-cols-[1.25fr_1fr]`}>
-        <div>
-          <h1 className="mb-4 text-[clamp(17px,1.5vw,24px)] leading-[1.4] tracking-normal">{s.h1}</h1>
-          <Words className="text-[clamp(36px,4.4vw,78px)] leading-[1.1] font-medium">{s.title}</Words>
-          <p className="mt-5 text-ash">{s.intro}</p>
-          <div className="flex flex-wrap gap-3 mt-7"><Btn to={site.whatsapp}>Let’s Talk</Btn><Btn ghost to={ask}>Get a Quote</Btn></div>
-          <Trust className="mt-8" />
-        </div>
-        <Reveal className="grid place-items-center"><Pic img={s.img} art={s.art} /></Reveal>
+      <section className="section glow pt-[clamp(32px,5vw,90px)]">
+        <Words as="h1" className="text-[clamp(44px,8.6vw,168px)] leading-[1.06] tracking-[-.045em]">{full}</Words>
+        <p className="mt-[clamp(18px,2.4vw,40px)] max-w-[62em] text-[clamp(18px,1.75vw,30px)] leading-[1.45]"><strong className="font-medium text-accent">{s.h1}.</strong> {s.intro}</p>
       </section>
+      <Showcase wall={s.wall} sites={s.sites} img={s.wall ? null : s.img} art={s.art} />
+      <section className="section text-center py-[clamp(56px,8vw,150px)]">
+        <Words className="max-w-[17em] mx-auto text-[clamp(34px,5vw,92px)] leading-[1.12]">{s.title}</Words>
+        <div className="flex flex-wrap justify-center gap-3 mt-8"><Btn to={ask}>{`Get a Free ${s.name} Quote`}</Btn><Btn ghost to={site.whatsapp}>Let’s Talk</Btn></div>
+        <Trust className="justify-center mt-9" />
+      </section>
+      <PackRows {...s.packs} ask={ask} />
+      <Cycle {...s.cycle} />
       {s.flow.map((b, i) => { const B = blocks[b.t]; return <B key={i} {...b} ask={ask} /> })}
       <Faq items={s.faqs || serviceFaqs} />
     </>
