@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="t" cx=".78" cy=".42" r=".62" gradientTransform="translate(.78 .42) scale(1 1.15) translate(-.78 -.42)"><stop offset="0" stop-color="#0c6f68" stop-opacity=".95"/><stop offset=".45" stop-color="#085055" stop-opacity=".8"/><stop offset=".8" stop-color="#062f42" stop-opacity=".35"/><stop offset="1" stop-color="#06253a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="r" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1fae8e" stop-opacity="0"/><stop offset=".45" stop-color="#159480" stop-opacity=".3"/><stop offset="1" stop-color="#2cc9a6" stop-opacity=".75"/></linearGradient>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fe0b8" stop-opacity="0"/><stop offset=".5" stop-color="#4fe0b8" stop-opacity=".45"/><stop offset="1" stop-color="#8ff5d6" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="1" x2="1" y2=".1"><stop offset=".15" stop-color="#0b4f78" stop-opacity="0"/><stop offset=".6" stop-color="#0d6590" stop-opacity=".55"/><stop offset="1" stop-color="#1a86b4" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#06142b" stop-opacity="0"/><stop offset="1" stop-color="#06142b" stop-opacity=".7"/></linearGradient>
+    <filter id="s"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <path fill="url(#t)" d="M0 0h1200v800H0z"/>
+  <path fill="url(#r)" filter="url(#s)" d="M190 480C330 650 520 735 700 702C930 655 1080 370 1200 60V130C1090 400 940 668 700 708C500 738 310 660 190 480Z"/>
+  <path fill="none" stroke="url(#e)" stroke-width="1.6" d="M190 480C320 650 520 735 700 704C930 660 1090 390 1200 95"/>
+  <path fill="none" stroke="url(#e)" stroke-opacity=".5" stroke-width="1.2" d="M430 662C640 610 900 480 1200 250"/>
+  <path fill="url(#b)" filter="url(#s)" d="M700 764C900 760 1060 600 1200 420V800H640Z"/>
+  <path fill="none" stroke="#4db8dc" stroke-opacity=".45" stroke-width="1.2" d="M820 748C970 700 1090 560 1200 420"/>
+  <path fill="url(#d)" d="M0 0h1200v800H0z"/>
+</svg>

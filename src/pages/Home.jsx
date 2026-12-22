@@ -35,7 +35,7 @@ function Hero() {
 
   return (
     <section className="relative h-[200vh] sm:h-[240vh] -mt-(--header-h) motion-reduce:h-auto" ref={ref}>
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden glow [--glow-top:0]">
         <h1 className="px-gut pt-[calc(var(--header-h)+22px)] sm:pt-[calc(var(--header-h)+5vh)] text-[min(13.4vw,9.5svh)] sm:text-[min(8.9vw,19vh)] leading-[1.12] sm:leading-[1.1] tracking-[-.04em]">
           <span className="sr-only">Affordable website design service in Dover, Delaware</span>
           <span aria-hidden="true" className="block whitespace-nowrap">Delaware’s Best</span>

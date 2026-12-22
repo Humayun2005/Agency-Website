@@ -64,6 +64,7 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [mega, setMega] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [top, setTop] = useState(true)
   const { pathname } = useLocation()
 
   useEffect(() => { setOpen(false); setMega(false) }, [pathname])
@@ -74,6 +75,7 @@ export function Header() {
   useEffect(() => {
     let last = scrollY
     const on = () => {
+      setTop(scrollY < 40)
       if (Math.abs(scrollY - last) < 6) return
       setHidden(scrollY > last && scrollY > 200)
       last = scrollY
@@ -85,7 +87,7 @@ export function Header() {
   }, [])
 
   return (
-    <header className={`sticky top-0 z-100 flex items-center justify-between h-header px-gut border-b border-white/12 before:absolute before:inset-0 before:-z-1 before:bg-page/70 before:backdrop-blur-xl before:shadow-[inset_0_1px_0_rgb(255_255_255/.14)] transition-transform duration-350 ${hidden && !open && !mega ? '-translate-y-full' : ''}`}>
+    <header className={`sticky top-0 z-100 flex items-center justify-between h-header px-gut border-b border-white/12 before:absolute before:inset-0 before:-z-1 before:bg-page/70 before:backdrop-blur-xl before:transition-opacity before:duration-300 ${top && !open ? 'before:opacity-0' : ''} transition-transform duration-350 ${hidden && !open && !mega ? '-translate-y-full' : ''}`}>
       <Link to="/"><img className="h-10.5 sm:h-13 w-auto" src="/images/logo-light.webp" width="1200" height="329" alt="Northlane Design Agency, home" /></Link>
       <nav id="nav" aria-label="Main" className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-header max-lg:h-[calc(100dvh-var(--header-h))] max-lg:flex-col max-lg:overflow-y-auto max-lg:bg-page max-lg:px-gut max-lg:pt-2.5 max-lg:pb-10 max-lg:text-[28px] max-lg:transition-[opacity,visibility] max-lg:duration-250 flex lg:items-center lg:gap-[clamp(18px,2.3vw,38px)] lg:text-[17px] ${open ? '' : 'max-lg:invisible max-lg:opacity-0'}`}>
         {links.map(([to, label]) => label ? (
@@ -116,7 +118,7 @@ export function Header() {
           <a className="py-1.5" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </nav>
-      <Link to="/contact" className="flex items-center gap-2.75 py-3 max-lg:ml-auto max-lg:mr-3.5 text-[16px] sm:text-[17px] font-semibold"><i className="size-2 rounded-full bg-accent" /> Let’s Work</Link>
+      <Link to="/contact" className="flex items-center gap-2.75 py-3 max-lg:ml-auto max-lg:mr-3.5 lg:px-6 lg:rounded-full lg:border lg:border-[#5fd6bd]/60 lg:bg-linear-165 lg:from-[#78c8d2]/20 lg:to-[#145a5f]/25 lg:shadow-[inset_0_1px_0_rgb(255_255_255/.22)] lg:hover:border-accent transition-colors text-[16px] sm:text-[17px] font-semibold"><i className="size-2 rounded-full bg-accent" /> Let’s Work</Link>
       <button type="button" className="grid lg:hidden place-content-center gap-1.25 size-11 -mr-2" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}><i className={`${bar} ${open ? 'translate-y-2 rotate-45' : ''}`} /><i className={`${bar} ${open ? 'opacity-0' : ''}`} /><i className={`${bar} ${open ? '-translate-y-2 -rotate-45' : ''}`} /></button>
     </header>
   )
