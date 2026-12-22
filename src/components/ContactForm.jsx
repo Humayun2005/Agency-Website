@@ -20,7 +20,7 @@ const serviceFor = (pack) => {
 }
 
 const rule = 'min-w-0 pt-8.5 border-t border-line text-[clamp(20px,1.7vw,26px)]'
-const num = 'inline-block min-w-[3em] font-normal text-accent-text'
+const num = 'inline-block min-w-[3em] font-normal text-accent'
 
 export default function ContactForm({ compact, numbered, className = '', subject = 'New project enquiry' }) {
   const id = useId()
@@ -31,7 +31,7 @@ export default function ContactForm({ compact, numbered, className = '', subject
   const first = compact ? services[0].name : asked || (pack && serviceFor(pack))
 
   const small = compact ? 'text-[14px]' : 'text-[15px]'
-  const box = `peer w-full pt-2.5 pb-3.5 bg-transparent border-b border-current rounded-none outline-offset-6 leading-[1.4] aria-invalid:border-[#c4161c] in-[.on-dark]:aria-invalid:border-[#ff8f8f] ${compact ? 'text-[17px]' : 'text-[20px]'}`
+  const box = `peer w-full pt-2.5 pb-3.5 bg-transparent border-b border-current rounded-none outline-offset-6 leading-[1.4] aria-invalid:border-[#ff9b9b] ${compact ? 'text-[17px]' : 'text-[20px]'}`
   /* the label sits in the field, then floats up on focus or once there is a value */
   const float = `absolute left-0 top-0 ${small} leading-[1.4] pointer-events-none transition-[top,font-size] duration-200 peer-placeholder-shown:not-peer-focus:top-8 ${compact ? 'peer-placeholder-shown:not-peer-focus:text-[17px]' : 'peer-placeholder-shown:not-peer-focus:text-[20px]'}`
 
@@ -107,7 +107,7 @@ export default function ContactForm({ compact, numbered, className = '', subject
           <Controller name="services" control={control} render={({ field }) => (
             <div className="relative pt-5.5">
               <label className={`absolute left-0 top-0 ${small} leading-[1.4]`} htmlFor={id + 'service'}>I am interested in</label>
-              <select className={`${box} [&>option]:text-black`} id={id + 'service'} ref={field.ref} value={field.value[0]} onBlur={field.onBlur} onChange={(e) => field.onChange([e.target.value])}>
+              <select className={`${box} [&>option]:bg-deep`} id={id + 'service'} ref={field.ref} value={field.value[0]} onBlur={field.onBlur} onChange={(e) => field.onChange([e.target.value])}>
                 {services.map((s) => <option key={s.slug}>{s.name}</option>)}
               </select>
             </div>
@@ -126,7 +126,7 @@ export default function ContactForm({ compact, numbered, className = '', subject
           <span>I agree to receive communications by text message regarding customer inquiries, service updates, and project coordination from Northlane Design Agency. You may opt out by replying STOP or ask for more information by replying HELP. Message frequency varies. Message and data rates may apply. See our <Link className="underline" to="/privacy-policy">Privacy Policy</Link>.</span>
         </label>
       )}
-      <button data-submit className={`w-full bg-accent text-black transition-colors duration-250 hover:bg-accent-hover disabled:opacity-60 ${compact ? 'min-h-15 mt-5.5 rounded-full text-[19px]' : 'min-h-[clamp(64px,8vw,118px)] mt-8.5 rounded-[clamp(24px,2.6vw,40px)] text-[clamp(20px,2vw,30px)]'}`} disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Submit'}</button>
+      <button data-submit className={`w-full bg-accent text-ink transition-colors duration-250 hover:bg-accent-hover disabled:opacity-60 ${compact ? 'min-h-15 mt-5.5 rounded-full text-[19px]' : 'min-h-[clamp(64px,8vw,118px)] mt-8.5 rounded-[clamp(24px,2.6vw,40px)] text-[clamp(20px,2vw,30px)]'}`} disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Submit'}</button>
       <p className="min-h-[1.6em] mt-3.5 text-[17px] [&_a]:underline" role="status">
         {status === 'sent' && 'Thank you! We’ve received your request and will be in touch soon.'}
         {status === 'mail' && <>Your email app should open with the message ready to send. Nothing opened? Write to <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.tel}>{site.phone}</a>.</>}

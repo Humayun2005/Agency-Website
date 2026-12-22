@@ -4,6 +4,10 @@ import { div, h1, h2, i as MI, li } from 'motion/react-m'
 import { Link } from 'react-router-dom'
 import { clamp, reducedMotion, useScrollFrame } from '../hooks.js'
 
+/* Turns *starred* words green */
+export const Hi = ({ children }) => children.split('*').map((t, i) => (i % 2 ? <span key={i} className="text-accent">{t}</span> : t))
+export const Eyebrow = ({ children }) => (children ? <p className="mb-3 font-medium text-accent">{children}</p> : null)
+
 const tags = { div, h1, h2, li }
 const ease = [0.2, 0.8, 0.2, 1]
 const rise = { hide: { y: '115%', rotate: 6 }, show: { y: 0, rotate: 0, transition: { duration: 0.8, ease } } }
@@ -12,11 +16,17 @@ const inView = { initial: 'hide', whileInView: 'show', viewport: { once: true, m
 /* Heading whose words rise into place, one after another */
 export function Words({ as = 'h2', children, className = '' }) {
   const Tag = tags[as]
-  const words = children.split(' ')
+  let on = false
+  const words = children.split(' ').map((w) => {
+    if (w.startsWith('*')) on = true
+    const word = [w.replaceAll('*', ''), on]
+    if (w.endsWith('*')) on = false
+    return word
+  })
   return (
-    <Tag className={className} aria-label={children} {...inView} transition={{ staggerChildren: Math.min(0.045, 0.7 / words.length) }}>
-      {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-top whitespace-pre pb-[.16em] -mb-[.16em]" aria-hidden="true">
+    <Tag className={className} aria-label={children.replaceAll('*', '')} {...inView} transition={{ staggerChildren: Math.min(0.045, 0.7 / words.length) }}>
+      {words.map(([w, green], i) => (
+        <span key={i} className={`${green ? 'text-accent ' : ''}inline-block overflow-hidden align-top whitespace-pre pb-[.16em] -mb-[.16em]`} aria-hidden="true">
           <MI className="inline-block not-italic origin-bottom-left" variants={rise}>{w}</MI>{' '}
         </span>
       ))}
@@ -24,7 +34,7 @@ export function Words({ as = 'h2', children, className = '' }) {
   )
 }
 
-/* Paragraph that fills from grey to black as it scrolls up the screen */
+/* Paragraph that fills from faint to white as it scrolls up the screen */
 export function FillText({ children, className = '' }) {
   const words = children.split(' ')
   const ref = useScrollFrame((el) => {
@@ -56,7 +66,7 @@ export function CountUp({ to, suffix = '' }) {
   return <span ref={ref}>0{suffix}</span>
 }
 
-export function Faq({ items, title = 'Frequently Asked Questions' }) {
+export function Faq({ items, title = 'Frequently Asked *Questions*' }) {
   return (
     <section className="section grid gap-7 lg:grid-cols-[1fr_1.5fr] lg:gap-12.5">
       <Words>{title}</Words>
@@ -66,7 +76,7 @@ export function Faq({ items, title = 'Frequently Asked Questions' }) {
             <summary className="flex items-center justify-between gap-6 py-6 text-[clamp(19px,1.7vw,27px)] leading-[1.3] list-none [&::-webkit-details-marker]:hidden">
               {q}<span className="plus flex-none size-4.5 transition-[rotate] duration-250 group-open:rotate-45" aria-hidden="true" />
             </summary>
-            <p className="pb-6.5 max-w-[66ch] text-[#444]">{a}</p>
+            <p className="pb-6.5 max-w-[66ch] text-ash">{a}</p>
           </details>
         ))}
       </div>

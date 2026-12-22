@@ -1,17 +1,20 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { gallery, packages, reviews, services } from '../data.js'
+import { gallery, packages, reviews, services, site } from '../data.js'
 import { clamp, reducedMotion, useScrollFrame } from '../hooks.js'
-import { Arrow, Reveal, Tabs, Words } from './ui.jsx'
+import { Arrow, Eyebrow, Hi, Reveal, Tabs, Words } from './ui.jsx'
 
 const cols = { 2: '', 3: 'xl:grid-cols-3', 4: 'xl:grid-cols-4' }
 
-export function Packages({ tabs = Object.keys(packages), title, intro }) {
+const head = 'text-[clamp(30px,3.6vw,64px)]'
+
+export function Packages({ tabs = Object.keys(packages), title, intro, eyebrow }) {
   const [tab, setTab] = useState(tabs[0])
   return (
     <section className="section" id="packages">
-      {title && <Words>{title}</Words>}
-      {intro && <p className="max-w-[62ch] mt-5">{intro}</p>}
+      <Eyebrow>{eyebrow}</Eyebrow>
+      {title && <Words className={head}>{title}</Words>}
+      {intro && <p className="max-w-[80ch] mt-4 text-ash">{intro}</p>}
       {tabs.length > 1 && <Tabs tabs={tabs} value={tab} onChange={setTab} label="Package type" />}
       <div className={`grid items-start gap-gap mt-8 sm:grid-cols-2 ${cols[packages[tab].length]}`} key={tab}>
         {packages[tab].map((p) => <Pack key={p.name} p={p} />)}
@@ -24,18 +27,18 @@ function Pack({ p }) {
   const [all, setAll] = useState(false)
   const items = all ? p.items : p.items.slice(0, 8)
   return (
-    <article className="flex flex-col p-7 rounded-box border border-black hover:bg-soft">
+    <article className="flex flex-col p-7 rounded-box border border-line bg-deep transition-colors duration-300 hover:border-accent hover:bg-soft">
       <h3>{p.name}</h3>
-      <p className="my-3.5 text-[clamp(46px,4vw,70px)] leading-[1.1] tracking-[-.04em]">{p.old && <del className="mr-3 text-[.42em] tracking-normal text-mute">{p.old}</del>}{p.price}</p>
+      <p className="my-3.5 text-[clamp(46px,4vw,70px)] leading-[1.1] tracking-[-.04em] text-accent">{p.old && <del className="mr-3 text-[.42em] tracking-normal text-mute">{p.old}</del>}{p.price}</p>
       {p.note && <p className="mb-3 text-[16px] leading-[1.4] text-mute">{p.note}</p>}
-      <ul className="mb-5 pt-4 border-t border-line text-[16px] leading-[1.4]">{items.map((i) => <li key={i} className={`relative py-1.25 pl-6 before:absolute before:left-0.5 before:top-3 before:size-2 before:rounded-full ${/^No /.test(i) ? 'text-mute before:bg-[#bbb]' : 'before:bg-accent'}`}>{i}</li>)}</ul>
+      <ul className="mb-5 pt-4 border-t border-line text-[16px] leading-[1.4]">{items.map((i) => <li key={i} className={`relative py-1.25 pl-6 before:absolute before:left-0.5 before:top-3 before:size-2 before:rounded-full ${/^No /.test(i) ? 'text-mute before:bg-line' : 'before:bg-accent'}`}>{i}</li>)}</ul>
       {p.items.length > 8 && <button type="button" className="-mt-3 mb-3.5 py-2.5 text-left text-[16px] underline underline-offset-4" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show less' : `Show all ${p.items.length} features`}</button>}
       <Link className="btn" to={`/contact?package=${encodeURIComponent(`${p.name} (${p.price})`)}`}>Order Now</Link>
     </article>
   )
 }
 
-export function Gallery({ tabs = Object.keys(gallery), title, initial }) {
+export function Gallery({ tabs = Object.keys(gallery), title, initial, eyebrow }) {
   const [tab, setTab] = useState(tabs.includes(initial) ? initial : tabs[0])
   const [at, setAt] = useState(null)
   const dlg = useRef(null)
@@ -44,21 +47,22 @@ export function Gallery({ tabs = Object.keys(gallery), title, initial }) {
   const step = (d) => setAt((at + d + items.length) % items.length)
   return (
     <section className="section">
-      {title && <Words>{title}</Words>}
+      <Eyebrow>{eyebrow}</Eyebrow>
+      {title && <Words className={head}>{title}</Words>}
       {tabs.length > 1 && <Tabs tabs={tabs} value={tab} onChange={setTab} label="Portfolio category" />}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gap mt-8" key={tab}>
+      <div className={`grid grid-cols-2 sm:grid-cols-3 gap-gap mt-8 ${sites ? 'lg:grid-cols-4' : 'lg:grid-cols-6'}`} key={tab}>
         {items.map((src, i) => (
-          <button key={src} type="button" className={`group overflow-hidden rounded-[18px] sm:rounded-box border border-[#ececec] bg-soft ${sites ? 'aspect-3/4' : 'aspect-square'}`} onClick={() => { setAt(i); dlg.current.showModal() }} aria-label={`Open ${tab} sample ${i + 1}`}>
+          <button key={src} type="button" className={`group overflow-hidden rounded-[18px] sm:rounded-box border-4 border-deep bg-soft transition-colors hover:border-accent ${sites ? 'aspect-6/5' : 'aspect-square'}`} onClick={() => { setAt(i); dlg.current.showModal() }} aria-label={`Open ${tab} sample ${i + 1}`}>
             <img className={`size-full object-cover ${sites ? 'object-top transition-[object-position] duration-4000 group-hover:object-bottom' : 'transition-[scale] duration-600 group-hover:scale-104'}`} src={src} alt="" loading="lazy" />
           </button>
         ))}
       </div>
-      <dialog ref={dlg} className="open:flex flex-col w-[min(700px,94vw)] max-h-[92vh] rounded-box bg-white" aria-label={`${tab} sample`} onClose={() => setAt(null)}
+      <dialog ref={dlg} className="open:flex flex-col w-[min(700px,94vw)] max-h-[92vh] rounded-box bg-deep text-white" aria-label={`${tab} sample`} onClose={() => setAt(null)}
         onKeyDown={(e) => { if (at === null) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         {at !== null && (
           <>
-            <div className="flex-1 min-h-0 overflow-auto"><img className="w-full" src={items[at]} alt={`${tab} sample ${at + 1}`} /></div>
+            <div className="flex-1 min-h-0 overflow-auto"><img className={sites ? 'w-full' : 'w-full max-w-105 mx-auto'} src={items[at]} alt={`${tab} sample ${at + 1}`} /></div>
             <p className="flex flex-wrap items-center justify-center gap-2.5 p-3.5">
               <button type="button" className="pill px-4.5" onClick={() => step(-1)}>Previous</button>
               <span>{at + 1} / {items.length}</span>
@@ -96,13 +100,13 @@ export function ServiceTrack() {
       <div className="py-12.5 lg:sticky lg:top-0 lg:flex lg:items-center lg:h-screen lg:py-0 lg:overflow-hidden">
         <div className="lg:w-max lg:px-gut" ref={track} onFocus={focus}>
           <div className="mb-7 px-gut lg:flex lg:items-end lg:gap-20 lg:mb-12 lg:px-0">
-            <h2 className="lg:whitespace-nowrap text-[clamp(34px,6vw,104px)]">We build solid businesses with design{' '}<br className="max-lg:hidden" />that turns visitors into customers</h2>
+            <h2 className="lg:whitespace-nowrap text-[clamp(34px,6vw,104px)]">We build solid businesses with design{' '}<br className="max-lg:hidden" />that turns <span className="text-accent">visitors into customers</span></h2>
             <p className="max-w-[14em] mt-3.5 text-[18px] lg:mt-0 lg:text-[22px]">No templates. No shortcuts. No nonsense!</p>
           </div>
           <div className="flex gap-3.5 px-gut pt-1 pb-2.5 max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory scroll-px-gut scrollbar-none lg:gap-10 lg:p-0">
             {services.map((s) => (
-              <Link key={s.slug} to={`/${s.slug}`} className="group relative flex-[0_0_min(340px,80vw)] snap-start p-6.5 rounded-box border border-black transition-colors duration-300 hover:bg-black hover:text-white lg:flex-none lg:w-[clamp(330px,29vw,480px)] lg:p-7.5">
-                <h3 className="text-[clamp(26px,2.5vw,42px)]">{s.name}{s.isNew && <em className="badge">New</em>}</h3>
+              <Link key={s.slug} to={`/${s.slug}`} className="group relative flex-[0_0_min(340px,80vw)] snap-start p-6.5 rounded-box border border-line bg-soft transition-colors duration-300 hover:bg-accent hover:text-ink lg:flex-none lg:w-[clamp(330px,29vw,480px)] lg:p-7.5">
+                <h3 className="text-[clamp(26px,2.5vw,42px)]">{s.name}{s.isNew && <em className="badge group-hover:bg-ink group-hover:text-white">New</em>}</h3>
                 <ul className="mt-6.5 text-[18px] lg:text-[21px] leading-[1.75]">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>
                 <Arrow className="absolute right-7 bottom-7 size-7" />
               </Link>
@@ -114,7 +118,7 @@ export function ServiceTrack() {
   )
 }
 
-const round = 'size-14 rounded-full border border-black text-[22px] transition-colors hover:bg-accent hover:border-accent'
+const round = 'size-14 rounded-full border border-white/45 text-[22px] transition-colors hover:bg-accent hover:border-accent hover:text-ink'
 
 export function Reviews() {
   const row = useRef(null)
@@ -122,7 +126,7 @@ export function Reviews() {
   return (
     <section className="section">
       <div className="flex items-end justify-between gap-7.5">
-        <Words className="max-w-[13em]">Look At What Our Clients Have To Say About Us</Words>
+        <Words className="max-w-[13em]">Look At What *Our Clients* Have To Say About Us</Words>
         <div className="hidden sm:flex gap-2.5">
           <button type="button" className={round} aria-label="Previous reviews" onClick={() => go(-1)}>←</button>
           <button type="button" className={round} aria-label="Next reviews" onClick={() => go(1)}>→</button>
@@ -132,7 +136,7 @@ export function Reviews() {
         {reviews.map(([n, t]) => (
           <figure key={n} className="flex-[0_0_min(560px,84vw)] snap-start flex flex-col justify-between gap-10 p-[clamp(26px,2.6vw,44px)] rounded-card bg-soft">
             <blockquote className="text-[clamp(18px,1.45vw,23px)] leading-[1.5]">“{t}”</blockquote>
-            <figcaption className="flex items-center gap-3.5 leading-[1.3]"><b className="grid place-items-center size-12 rounded-full bg-accent font-medium" aria-hidden="true">{n[0]}</b><span>{n}<small className="block text-[15px] text-mute">Google review</small></span></figcaption>
+            <figcaption className="flex items-center gap-3.5 leading-[1.3]"><b className="grid place-items-center size-12 rounded-full bg-accent text-ink font-medium" aria-hidden="true">{n[0]}</b><span>{n}<small className="block text-[15px] text-mute">Google review</small></span></figcaption>
           </figure>
         ))}
       </div>
@@ -145,7 +149,7 @@ export function Rows({ items }) {
     <ol className="mt-10">
       {items.map(([t, d], i) => (
         <Reveal as="li" key={t} className="grid grid-cols-[46px_1fr] items-baseline gap-2 py-5.5 border-t border-line sm:grid-cols-[1fr_2fr_2.6fr] sm:gap-5 sm:py-7">
-          <b className="font-normal text-accent-text">{String(i + 1).padStart(2, '0')}.</b>
+          <b className="font-normal text-accent">{String(i + 1).padStart(2, '0')}.</b>
           <h3 className="text-row">{t}</h3>
           <p className="max-sm:col-start-2">{d}</p>
         </Reveal>
@@ -154,11 +158,52 @@ export function Rows({ items }) {
   )
 }
 
-export function Points({ title, items }) {
+/* Benefit cards */
+export function Points({ eyebrow, title, text, items }) {
   return (
     <section className="section">
-      <Words>{title}</Words>
-      <Rows items={items} />
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <Words className={head}>{title}</Words>
+      {text && <p className="max-w-[88ch] mt-4 text-ash">{text}</p>}
+      <ul className="grid gap-gap mt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map(([t, d]) => (
+          <Reveal as="li" key={t} className="p-6 rounded-box border border-line bg-soft">
+            <h3 className="text-[clamp(19px,1.5vw,25px)] text-accent">{t}</h3>
+            <p className="mt-2 text-[17px] leading-[1.5] text-ash">{d}</p>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   )
 }
+
+const stepIcon = [2, 3, 1, 4]
+
+export function Steps({ eyebrow, title, items }) {
+  return (
+    <section className="section">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className={head}><Hi>{title}</Hi></h2>
+      <ol className="grid gap-gap mt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map(([t, d], i) => (
+          <Reveal as="li" key={t} className="p-6 rounded-box border border-line bg-soft">
+            <div className="flex items-center justify-between"><img className="size-18" src={`/images/step-${stepIcon[i]}.webp`} alt="" loading="lazy" /><b className="font-medium tracking-wide text-accent">STEP {i + 1}</b></div>
+            <h3 className="mt-5 text-[clamp(19px,1.5vw,25px)]">{t}</h3>
+            <p className="mt-2 text-[17px] leading-[1.5] text-ash">{d}</p>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+const trust = 'flex items-center gap-2 h-15 px-4.5 py-2.5 rounded-2xl border border-line bg-deep/70 text-white'
+
+export const Trust = ({ className = '' }) => (
+  <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+    <span className="w-full text-[16px] text-mute">Highly Recommended &amp; Trusted By</span>
+    <a className={trust} href="https://www.trustpilot.com/review/northlanedesignagency.com"><img className="h-full w-auto" src="/images/image-10.webp" alt="Trustpilot: score 4.2 out of 5" /></a>
+    <a className={trust} href={site.social[2][1]}><b>5.0 ★</b> Google</a>
+    <a className={trust} href="https://www.bark.com/en/us/company/north-lane-design-agency/Le27zn/"><img className="h-7 w-auto" src="/images/image-12.webp" alt="Bark" /></a>
+  </div>
+)

@@ -31,7 +31,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-      <a className="fixed left-3 -top-20 focus:top-3 z-200 bg-black text-white px-5 py-3 rounded-full" href="#main">Skip to main content</a>
+      <a className="fixed left-3 -top-20 focus:top-3 z-200 bg-accent text-ink px-5 py-3 rounded-full" href="#main">Skip to main content</a>
       <Loader />
       <Cursor />
       <Header />

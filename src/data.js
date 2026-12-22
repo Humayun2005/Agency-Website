@@ -32,11 +32,11 @@ export const gallery = {
 export const logoTabs = ['Animated', 'Iconic', 'Typography', 'Illustration', 'Custom', 'Wordmark']
 
 export const selectedWork = [
-  { title: 'Brand Identity', img: img('brand11'), tags: ['Branding', 'Print', 'Packaging'], tab: 'Branding' },
-  { title: 'Custom Logos', img: img('CustomLogo7'), tags: ['Logo', '3D'], tab: 'Custom' },
+  { title: 'Brand Identity', img: img('BRANDING-2'), tags: ['Branding', 'Print', 'Packaging'], tab: 'Branding' },
+  { title: 'Mobile Apps', img: img('smm-2'), tags: ['App', 'UI/UX'], tab: 'Mobile Apps' },
   { title: 'Website Design', strip: [1, 4, 12, 3, 10].map((i) => gallery['Website Design'][i - 1]), tags: ['Website', 'UI/UX', 'Responsive'], tab: 'Website Design' },
-  { title: 'Mobile Apps', img: img('Mobile-App10'), tags: ['App', 'UI/UX'], tab: 'Mobile Apps' },
-  { title: 'Illustrated Logos', img: img('Illustration7-1'), tags: ['Logo', 'Illustration'], tab: 'Illustration' },
+  { title: 'Custom Logos', img: img('download-13'), tags: ['Logo', '3D'], tab: 'Custom' },
+  { title: 'Illustrated Logos', img: img('portfolio'), tags: ['Logo', 'Illustration'], tab: 'Illustration' },
 ]
 
 /* ---------- Packages ---------- */
@@ -104,127 +104,7 @@ export const bundleOffer = {
   ],
 }
 
-/* ---------- Services ---------- */
-export const services = [
-  {
-    slug: 'web-design-company', name: 'Web Design', group: 'Design',
-    blurb: 'Crafting visually stunning and user-friendly websites tailored to your brand.',
-    list: ['Static Websites', 'Dynamic Websites', 'E-Commerce Stores', 'Portal Websites', 'Mobile Apps'],
-    h1: 'Top Dover Website Design Company, Creative & Innovative',
-    title: 'Creative, Functional, and Growth-Driven Web Design Solutions',
-    intro: 'At Northlane Design Agency (NDA), we specialize in building websites that don’t just look good, they work to grow your business. As the top Dover web design company, we focus on delivering responsive, modern, and custom-designed websites that help your company stand out in competitive markets.',
-    img: img('web-design-e1788882445266'),
-    sections: [
-      { title: 'Achieve Success with Our Web Design Expertise', body: 'Your website is more than just an online space, it’s the foundation of your company’s identity. At NDA, we combine creativity, strategy, and technical expertise to craft websites tailored to your business goals. We have helped startups, small businesses, and growing enterprises create a user friendly website that boosts visibility, engagement, and brings in conversions.', img: img('PRICING') },
-      { title: 'A Dynamic, Systematic, and Client-Centered Process', body: 'Our process begins with understanding your company’s unique needs and target audience. From there, we design, develop, and refine your website to ensure it gets you more bookings and customer phone calls.', img: img('image-9') },
-    ],
-    pointsTitle: 'Functional, Appealing, and User-Friendly Websites at Your Service',
-    points: [['Strong online presence', 'Businesses can connect with more clients with a website.'], ['Improves credibility', 'A well-designed website can boost a company’s credibility.'], ['Increases brand awareness', 'Website development can boost brand awareness.'], ['Provides 24/7 access', 'Websites allow users to shop 24/7, unlike conventional stores.'], ['Customer experience', 'Businesses can improve customer satisfaction.'], ['Generates leads', 'A brand can generate leads with contact forms.'], ['Search engine visibility', 'An effective SEO website can boost a business’s traffic.'], ['E-commerce capabilities', 'Enabling e-commerce websites can assist businesses in growing.']],
-    tabs: ['Website Design', 'Mobile Apps'], packages: ['Website Design', 'Logo To Website'],
-    packagesTitle: 'Affordable Web Design Packages For Every Business',
-  },
-  {
-    slug: 'logo-design-service', name: 'Logo Design', group: 'Design',
-    blurb: 'Designing unique and memorable logos that define your brand identity.',
-    list: ['Animated Logos', 'Iconic Logos', 'Typography', 'Illustration', 'Wordmarks'],
-    h1: 'Custom Logo Design Service in Dover, Delaware',
-    title: 'We Don’t Just Design Logos. We Create Identities',
-    intro: 'At Northlane Design Agency we believe a logo is more than just a symbol, it’s the face of your brand. Our custom logo design service is dedicated to crafting a unique identity that resonates with your audience and stands the test of time. Let’s build an online presence that’s not just seen, but remembered.',
-    img: img('portfolio'),
-    sections: [
-      { title: 'Create a Memorable Identity with a Custom Logo', body: 'In a world crowded with brands, a unique logo is your first and best chance to make a memorable impression. Our team at NDA specializes in creating custom logos that are not only visually stunning but also artistically designed to connect with your target audience. Your company deserves to be unforgettable.', img: img('Illustration8-1') },
-      { title: 'Our Simple 4-Step Process To Get A Perfect Logo Designed', body: 'First, we discover your brand’s vision through detailed discussion. Next, our logo design experts work on creative logo designs with multiple design concepts for your review. Your feedback then guides us as we refine the chosen concept to perfection. The journey concludes when we deliver your final logo files in all required formats for versatile use across print and web.', img: img('CustomLogo10') },
-    ],
-    pointsTitle: 'Creative Logos That Bring Businesses to Life',
-    points: [['Memorable Brand Identity', 'Create a unique visual representation of your brand.'], ['Professional Image', 'Convey a sense of credibility and professionalism.'], ['Increased Brand Recognition', 'Establish a strong presence in the market.'], ['Improved Customer Loyalty', 'Create a sense of brand loyalty among your customers.'], ['Marketing Opportunities', 'Helpful to be used across a range of marketing materials.'], ['Brand Consistency', 'Assist in a cohesive and recognizable brand image.'], ['Competitive Advantage', 'Set you apart from competitors.'], ['Investment in Future Growth', 'It provides you with a strong brand foundation.']],
-    tabs: logoTabs, packages: ['Logo Design', '2 in 1 Bundles'],
-    packagesTitle: 'Professional Logos, Affordable Pricing',
-  },
-  {
-    slug: 'branding-services', name: 'Branding', group: 'Design',
-    blurb: 'Building a strong and cohesive brand presence that resonates with your audience.',
-    list: ['Brand Identity', 'Business Stationery', 'Style Guides', 'Social Media Covers', 'Poster Design'],
-    h1: 'Transform Your Business with Expert Brand Identity Designs',
-    title: 'Dover Brand Identity Design Services to Elevate Your Brand',
-    intro: 'At Northlane Design Agency (NDA), our brand identity design services turn your business vision into a cohesive brand image. Based in Dover, Delaware, we specialize in crafting logos, visual assets, color palettes, and style guides that reflect your story, engage your audience, and make your business unforgettable.',
-    img: img('BRANDING-2'),
-    sections: [
-      { title: 'Why Your Brand Identity Design Deserves Precision', body: 'A strong brand tells your story before you speak. It builds trust, recognition, and loyalty. From every touch point, your logo, website, social media, and your visual identity should be consistent, clear, and memorable. With NDA, we ensure every design decision reflects your values and connects with your market.', img: img('portfolio-2') },
-      { title: 'Garner Attention with One of the Leading Brand Design Services', body: 'We specialize in custom poster design services that grab attention instantly. Whether placed in retail stores, office spaces, or coffee shop bulletin boards, our posters deliver strong visual impact and reinforce your brand identity.', img: img('BRANDING-1-scaled') },
-    ],
-    pointsTitle: 'How We Work, Brand Identity Design Process',
-    points: [['Discovery & Strategy', 'We’ll get to know your unique story, target audience, and business goals.'], ['Concept & Design', 'We’ll create several initial brand identity concepts for you to review and give feedback on.'], ['Refinement & Approval', 'We’ll revise and perfect every detail, from colors and typography to imagery, until you absolutely love the result.'], ['Delivery & Support', 'All final assets in various formats, a complete brand guideline document, and ongoing help as your brand grows.']],
-    tabs: ['Branding', 'Custom'], packages: ['Branding Kit', '2 in 1 Bundles'],
-    packagesTitle: 'We Have Services for Everyone',
-  },
-  {
-    slug: 'social-media-marketing', name: 'Social Media Marketing', short: 'SMM', group: 'Marketing',
-    blurb: 'Engaging strategies to boost your brand’s online presence and reach.',
-    list: ['Content Creation', 'Facebook & Instagram Ads', 'Community Management', 'Page Optimization', 'Monthly Reporting'],
-    h1: 'Dominate Your Market with Strategic Social Media Marketing in Dover',
-    title: 'We Craft Data-Driven SMM Strategies to Amplify Your Brand',
-    intro: 'In today’s digital landscape, a powerful social media presence isn’t an option, it’s essential. Our Dover-based team of experts leverages platforms like Facebook, Instagram, LinkedIn, and more to connect you with your ideal customers. Stop guessing and start growing. Get your free social media audit today.',
-    img: img('smm-2'),
-    sections: [
-      { title: 'Beyond the Feed: Compelling Creative That Captures Attention', body: 'A successful SMM strategy is powered by stunning visuals. Our creative team designs everything you need to stand out, from polished social media graphics and ad creatives to cohesive branding assets. We ensure your visual identity is professional, memorable, and optimized for every platform.', img: img('SMM2') },
-    ],
-    pointsTitle: 'Your Roadmap to Social Media Success: A Proven, Transparent Framework',
-    points: [['Deep Dive & Strategy Blueprint', 'We immerse ourselves in your brand, industry, target audience, and business objectives, then develop a custom social media strategy tailored specifically to your goals.'], ['Content Creation & Campaign Launch', 'Our team develops compelling, high-quality content, manages your content calendar and launches precisely targeted Facebook and Instagram advertising campaigns.'], ['Optimization, Reporting & Scaling', 'We continuously monitor key performance indicators (KPIs) to optimize your campaigns. You’ll receive clear, easy-to-understand monthly reports.'], ['Result-Driven Campaigns', 'By combining data-driven insights with creative strategies, we help you build brand awareness, drive engagement, and generate high-quality leads.']],
-    tabs: ['Branding'], packages: ['Social Media'],
-    packagesTitle: 'Affordable SMM Packages Designed for Growth',
-  },
-  {
-    slug: 'seo-services', name: 'SEO Services', short: 'SEO', group: 'Marketing',
-    blurb: 'Optimizing your website for higher rankings and better visibility in search results.',
-    list: ['SEO Audit', 'Keyword Research', 'On-Page Optimization', 'Off-Page SEO', 'Local SEO'],
-    h1: 'Climb Google’s Rankings with Dover’s Premier SEO Services',
-    title: 'We Drive Organic Traffic and Deliver Real Results',
-    intro: 'In a crowded digital marketplace, visibility is everything. Our expert SEO team uses proven on-page, off-page, and technical SEO tactics to put your business in front of the customers who are actively searching for you. Stop being your industry’s best-kept secret. Request your free SEO analysis today.',
-    img: img('seo-2'),
-    sections: [
-      { title: 'More Than SEO: A Full-Service Digital Partner', body: 'Great SEO drives traffic, but great design converts it. While our core focus is on getting you ranked, our creative design services ensure that your visitors have a seamless and engaging experience. From website UI/UX to compelling ad creatives, we build digital experiences that work in harmony with your SEO strategy.', img: img('seo-1') },
-    ],
-    pointsTitle: 'Your Blueprint for Search Engine Dominance: A Data-First Approach',
-    points: [['Comprehensive SEO Audit & Keyword Research', 'A thorough technical SEO audit identifies any issues holding you back, while keyword research uncovers the high-value search terms your customers are using.'], ['On-Page Optimization & Content Strategy', 'We meticulously optimize every critical on-page element, from Meta titles and descriptions to header tags and content quality.'], ['Off-Page SEO & Authority Building', 'We build high-quality backlinks from reputable sources, signalling to Google that your website is trustworthy and relevant.'], ['Transparent Reporting & Continuous Improvement', 'Detailed periodic reports track your keyword rankings, organic traffic growth, and other key metrics.']],
-    tabs: ['Website Design'], packages: ['SEO'],
-    packagesTitle: 'Affordable SEO Packages Built for Every Website',
-  },
-  {
-    slug: 'book-publishing-services', name: 'Book Publishing', group: 'Publishing & AI', isNew: true,
-    blurb: 'Taking your manuscript from first draft to a finished book readers can buy.',
-    list: ['Editing & Proofreading', 'Book Cover Design', 'Interior Formatting', 'eBook & Print Setup', 'Author Marketing'],
-    h1: 'Book Publishing Services for First-Time and Established Authors',
-    title: 'You Wrote It. We’ll Make It a Book Worth Picking Up',
-    intro: 'A good manuscript deserves more than a file on your desktop. We edit, design, format and publish your book in print and digital, then help readers find it. You stay the author and keep control of your work, while one dedicated project manager looks after everything else.',
-    art: 'book',
-    sections: [
-      { title: 'Covers That Get Your Book Opened', body: 'Readers do judge a book by its cover. Our designers, the same team behind our logos and brand identities, create a custom front, spine and back cover that suits your genre and still reads clearly as a small online thumbnail.', img: img('brand1') },
-      { title: 'Ready for Print, Kindle and Beyond', body: 'We prepare print-ready and eBook files to each platform’s specifications and help you set up your listings on stores such as Amazon KDP, IngramSpark, Apple Books and Barnes & Noble Press, including metadata, categories and ISBN guidance.', img: img('brand10') },
-    ],
-    pointsTitle: 'From Manuscript to Bookshelf, One Clear Step at a Time',
-    points: [['Manuscript Review', 'We read your draft, learn your goals and agree a publishing plan with you.'], ['Editing & Proofreading', 'Developmental notes, line editing and a final proofread that keep your voice intact.'], ['Cover & Interior Design', 'A custom cover plus clean, comfortable page layouts for print and eBook.'], ['Publishing Setup', 'ISBN guidance, metadata, pricing and store listings prepared for launch.'], ['Author Website & Branding', 'A home for your book, your bio and your mailing list.'], ['Launch & Marketing', 'Social media campaigns, ads and search visibility for you and your title.']],
-    tabs: ['Illustration', 'Branding'], quote: true,
-    faqs: [['Do I keep the rights to my book?', 'Your book is your work. We provide publishing services, and the ownership terms are set out in writing before the project starts.'], ['Can you help if my manuscript isn’t finished?', 'Yes. Tell us where you are and we’ll suggest the right starting point, whether that is editorial guidance or a full edit.'], ['Which formats can you prepare?', 'Paperback, hardcover and eBook files, formatted to the requirements of the platforms you choose.'], ['How much does it cost?', 'It depends on word count, the level of editing and the formats you need. Share a few details and we’ll send a free estimate.']],
-  },
-  {
-    slug: 'ai-automation-services', name: 'AI Automation', group: 'Publishing & AI', isNew: true,
-    blurb: 'Putting repetitive work on autopilot so your team can focus on customers.',
-    list: ['AI Chatbots', 'Workflow Automation', 'Lead Follow-Up', 'CRM Integration', 'AI Voice Agents'],
-    h1: 'AI Automation Services for Growing Businesses',
-    title: 'Let the Busywork Run Itself',
-    intro: 'Missed calls, slow replies and copy-paste admin cost you customers. We build practical AI automations that answer enquiries, qualify leads, book appointments and keep your tools in sync, around the clock and in your brand’s voice.',
-    art: 'ai',
-    sections: [
-      { title: 'Chatbots and Assistants That Know Your Business', body: 'We set up assistants on your website, WhatsApp and social inboxes using your own services, prices and policies. They answer common questions, collect lead details and hand over to a person whenever one is needed.', img: img('Mobile-App5') },
-      { title: 'Your Tools, Finally Talking to Each Other', body: 'Forms, calendars, email, spreadsheets, CRM and invoicing: we connect the software you already use so information moves on its own. No more re-typing, and no more leads lost in an inbox.', img: img('seo-1') },
-    ],
-    pointsTitle: 'A Simple Path from Manual to Automatic',
-    points: [['Workflow Audit', 'We map how work gets done today and find the tasks worth automating first.'], ['Automation Plan', 'You get a clear plan covering the tools, the steps and where people stay in control.'], ['Build & Integrate', 'We build the workflows and connect them to your website, CRM and inboxes.'], ['Test with Real Cases', 'Every automation is checked against real scenarios before it reaches a customer.'], ['Launch & Training', 'Your team learns how to use, pause and adjust what we’ve built.'], ['Monitoring & Support', 'We watch performance and refine the system as your business changes.']],
-    tabs: ['Mobile Apps', 'Website Design'], quote: true,
-    faqs: [['What can be automated in a small business?', 'Common starting points are enquiry replies, appointment booking, lead follow-up, review requests, invoicing reminders and reporting.'], ['Do I need to change the software I use?', 'Usually not. We start with the tools you already have and only suggest a change when something can’t be connected.'], ['Will customers still be able to reach a person?', 'Yes. Every assistant we build includes a clear hand-over to your team.'], ['How much does it cost?', 'It depends on the number of workflows and integrations. Tell us what slows you down and we’ll send a free estimate.']],
-  },
-]
-export const serviceGroups = ['Design', 'Marketing', 'Publishing & AI']
+export { services, serviceGroups } from './services.js'
 
 /* ---------- Social proof ---------- */
 export const reviews = [

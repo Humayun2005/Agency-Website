@@ -3,5 +3,5 @@ export const tile = 'flex flex-col justify-between gap-7.5 overflow-hidden min-h
 export const tilePad = 'p-[clamp(24px,2.4vw,40px)]'
 export const tileNum = 'font-normal text-[clamp(48px,4.6vw,80px)] leading-none tracking-[-.03em] tabular-nums'
 export const tileText = 'text-[clamp(17px,1.45vw,24px)] leading-[1.3]'
-export const tones = { soft: 'bg-soft', accent: 'bg-accent', black: 'bg-black text-white' }
-export const subTones = { soft: 'text-mute', accent: 'text-black', black: 'text-ash' }
+export const tones = { soft: 'bg-soft', accent: 'bg-accent text-ink', black: 'bg-deep' }
+export const subTones = { soft: 'text-mute', accent: 'text-ink', black: 'text-ash' }

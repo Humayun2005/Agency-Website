@@ -9,15 +9,17 @@
   --breakpoint-lg: 1001px;
   --breakpoint-xl: 1201px;
 
-  --color-accent: #12a067; /* Northlane green */
-  --color-accent-text: #0b7a4d; /* darker, for small text on white */
-  --color-accent-hover: #2fbd83;
-  --color-accent-tint: #e2f5ec;
-  --color-soft: #f6f6f6;
-  --color-mute: #6f6f6f;
-  --color-line: #d9d9d9;
-  --color-ash: #c9c9c9;
-  --color-edge: #333;
+  /* Colours come from the Northlane logo: navy, green, and the lighter highlight green */
+  --color-page: #0b1f3a;
+  --color-deep: #071629; /* footer, menus, dark cards */
+  --color-soft: #122c4e; /* raised cards */
+  --color-ink: #071629; /* text on green or white */
+  --color-green: #0f9d68;
+  --color-accent: #45c98a;
+  --color-accent-hover: #6fdca6;
+  --color-ash: #cbd7e4; /* body text */
+  --color-mute: #a3b5c9; /* small notes */
+  --color-line: #2a4568;
 
   --spacing-gut: clamp(18px, 3vw, 60px);
   --spacing-gap: clamp(10px, 1.1vw, 18px);
@@ -46,43 +48,38 @@
 @custom-variant pressed (&[aria-pressed='true']);
 
 @layer base {
-  :root { --header-h: 66px; }
+  :root { --header-h: 66px; color-scheme: dark; }
   @variant sm { :root { --header-h: 74px; } }
-  body { @apply bg-white text-black antialiased overflow-x-clip leading-[1.6]; font-size: clamp(16px, 1.25vw, 20px); }
+  body { @apply bg-page text-white antialiased overflow-x-clip leading-[1.6]; font-size: clamp(16px, 1.25vw, 20px); }
   body.lock, html:has(dialog[open]) { @apply overflow-hidden; }
   h1, h2, h3 { @apply font-normal tracking-[-.025em] text-balance; }
   h2 { @apply text-h2; }
   h3 { @apply text-h3; }
   button, summary { @apply cursor-pointer; }
-  dialog { @apply m-auto text-inherit backdrop:bg-black/75; }
+  dialog { @apply m-auto text-inherit backdrop:bg-[#030b16]/85; }
   :focus-visible { @apply outline-3 outline-offset-3 outline-accent; }
 }
 
 /* ---------- Pieces shared by many pages ---------- */
 @layer components {
-  .section { @apply px-gut; padding-block: clamp(44px, 5.5vw, 100px); }
+  .section { @apply px-gut; padding-block: clamp(36px, 4.2vw, 76px); }
   .btn {
-    @apply inline-flex items-center justify-center min-h-13 px-7.5 py-3 rounded-full bg-accent text-black border border-accent font-medium leading-[1.2] transition-colors duration-250 hover:bg-black hover:border-black hover:text-white;
+    @apply inline-flex items-center justify-center min-h-13 px-7.5 py-3 rounded-full bg-accent text-ink border border-accent font-medium leading-[1.2] transition-colors duration-250 hover:bg-white hover:border-white;
   }
-  .btn-ghost { @apply bg-transparent border-black; }
+  .btn-ghost { @apply bg-transparent border-white/50 text-white hover:text-ink; }
   .pill {
-    @apply border border-current rounded-full px-6 py-2.5 min-h-11 text-[16px] leading-[1.3] transition-colors duration-200 hover:bg-black hover:text-white pressed:bg-accent pressed:border-accent pressed:text-black;
+    @apply border border-white/45 rounded-full px-6 py-2.5 min-h-11 text-[16px] leading-[1.3] transition-colors duration-200 hover:bg-white hover:border-white hover:text-ink pressed:bg-accent pressed:border-accent pressed:text-ink;
   }
-  .chip { @apply border border-black rounded-full px-7 py-3 leading-[1.3]; font-size: clamp(18px, 1.7vw, 28px); }
-  .badge { @apply inline-block align-middle ml-2.5 px-2.25 py-0.75 rounded-full bg-accent text-black text-[12px] leading-[1.2] font-medium tracking-normal not-italic; }
+  .chip { @apply border border-white/45 rounded-full px-7 py-3 leading-[1.3]; font-size: clamp(18px, 1.7vw, 28px); }
+  .badge { @apply inline-block align-middle ml-2.5 px-2.25 py-0.75 rounded-full bg-accent text-ink text-[12px] leading-[1.2] font-medium tracking-normal not-italic; }
   .big { @apply leading-[1.22] tracking-[-.025em]; font-size: clamp(28px, 4.2vw, 74px); }
-  .err { @apply mt-2 text-[15px] leading-[1.4] text-[#c4161c]; }
-  .on-dark {
-    .btn { @apply hover:bg-white hover:border-white hover:text-black; }
-    .pill { @apply border-accent hover:bg-white hover:text-black hover:border-white pressed:bg-accent pressed:text-black; }
-    .err { @apply text-[#ff8f8f]; }
-  }
+  .err { @apply mt-2 text-[15px] leading-[1.4] text-[#ff9b9b]; }
+  .panel { @apply rounded-card border border-line; background: linear-gradient(120deg, var(--color-deep), #0d3b48 130%); }
+  .glow { background: radial-gradient(55% 70% at 88% 25%, rgb(15 157 104 / .5), transparent); }
 
   /* text that fills in on scroll */
-  .fill span { @apply text-[#c4c4c4] transition-colors duration-250; }
-  .fill.dark span { @apply text-[#555]; }
+  .fill span { @apply text-[#4d6888] transition-colors duration-250; }
   .fill .on { @apply text-inherit; }
-  .fill.dark .on { @apply text-white; }
   .plus { background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; }
 }
 

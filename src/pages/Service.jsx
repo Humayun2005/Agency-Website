@@ -1,42 +1,65 @@
-import { serviceFaqs, site } from '../data.js'
+import { logoTabs, serviceFaqs, site } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { Btn, Chips, Faq, FillText, Reveal, Words } from '../components/ui.jsx'
-import { Gallery, Packages, Points } from '../components/Blocks.jsx'
-import { AiArt, BookArt } from '../components/Art.jsx'
+import { Btn, Eyebrow, Faq, Hi, Reveal, Words } from '../components/ui.jsx'
+import { Gallery, Packages, Points, Steps, Trust } from '../components/Blocks.jsx'
+import { arts } from '../components/Art.jsx'
+
+const two = 'section grid items-center gap-[clamp(28px,4vw,70px)] sm:grid-cols-2'
+const h = 'text-[clamp(30px,3.3vw,58px)]'
+
+/* Pictures are never stretched past their real size, so they stay sharp */
+function Pic({ img, art, lazy }) {
+  const Art = arts[art]
+  return Art ? <Art /> : <img className="max-w-full max-h-[min(72vh,640px)] w-auto h-auto" src={img} alt="" loading={lazy ? 'lazy' : undefined} />
+}
+
+const Cta = ({ title, body, ask }) => (
+  <section className="section">
+    <Reveal className="panel text-center p-[clamp(28px,4vw,64px)]">
+      <h2 className={`${h} max-w-[22em] mx-auto`}><Hi>{title}</Hi></h2>
+      {body && <p className="max-w-[72ch] mx-auto mt-4 text-ash">{body}</p>}
+      <div className="flex flex-wrap justify-center gap-3 mt-7"><Btn to={ask}>Get a Quote</Btn><Btn ghost to={site.tel}>Call Now</Btn></div>
+    </Reveal>
+  </section>
+)
+
+const blocks = {
+  text: ({ k, title, body }) => (
+    <section className="section pb-0 text-center">
+      <Eyebrow>{k}</Eyebrow>
+      <Words className={h}>{title}</Words>
+      <p className="max-w-[88ch] mx-auto mt-4 text-ash">{body}</p>
+    </section>
+  ),
+  split: ({ k, title, body, img, art }) => (
+    <section className={two}>
+      <Reveal className="grid place-items-center max-sm:order-2"><Pic img={img} art={art} lazy /></Reveal>
+      <div><Eyebrow>{k}</Eyebrow><h2 className={h}><Hi>{title}</Hi></h2><p className="mt-5 text-ash">{body}</p></div>
+    </section>
+  ),
+  gallery: ({ k, title, tabs }) => <Gallery eyebrow={k} title={title} tabs={tabs === 'logos' ? logoTabs : tabs} />,
+  steps: ({ k, title, items }) => <Steps eyebrow={k} title={title} items={items} />,
+  packs: ({ k, title, body, tabs }) => <Packages eyebrow={k} title={title} intro={body} tabs={tabs} />,
+  points: ({ k, title, body, items }) => <Points eyebrow={k} title={title} text={body} items={items} />,
+  cta: Cta,
+}
 
 export default function Service({ service: s }) {
   useTitle(`${s.name} | Northlane Design Agency`)
   const ask = `/contact?service=${encodeURIComponent(s.name)}`
   return (
     <>
-      <section className="section pt-[clamp(50px,8vw,130px)]">
-        <Words as="h1" className="text-[clamp(42px,7vw,124px)] leading-[1.06] tracking-[-.04em]">{s.h1}</Words>
-      </section>
-      <section className="section pt-2.5 grid items-center gap-[clamp(28px,5vw,90px)] sm:grid-cols-2">
+      <section className={`${two} glow sm:grid-cols-[1.25fr_1fr]`}>
         <div>
-          <h2 className="text-[clamp(30px,3.5vw,62px)]">{s.title}</h2>
-          <p className="mt-5.5">{s.intro}</p>
-          <div className="flex flex-wrap gap-3 mt-7"><Btn className="mt-1.5" to={ask}>Let’s Talk</Btn><Btn ghost className="mt-1.5" to={site.tel}>Call Now</Btn></div>
+          <h1 className="mb-4 text-[clamp(17px,1.5vw,24px)] leading-[1.4] tracking-normal">{s.h1}</h1>
+          <Words className="text-[clamp(36px,4.4vw,78px)] leading-[1.1] font-medium">{s.title}</Words>
+          <p className="mt-5 text-ash">{s.intro}</p>
+          <div className="flex flex-wrap gap-3 mt-7"><Btn to={site.whatsapp}>Let’s Talk</Btn><Btn ghost to={ask}>Get a Quote</Btn></div>
+          <Trust className="mt-8" />
         </div>
-        <Reveal className="grid place-items-center aspect-6/5 overflow-hidden rounded-card bg-soft">{s.art === 'book' ? <BookArt /> : s.art === 'ai' ? <AiArt /> : <img className="size-full object-contain p-[6%]" src={s.img} alt="" />}</Reveal>
+        <Reveal className="grid place-items-center"><Pic img={s.img} art={s.art} /></Reveal>
       </section>
-      <section className="section"><Chips items={s.list} /></section>
-      {s.sections.map((x, i) => (
-        <section key={x.title} className="section grid items-center gap-[clamp(28px,5vw,90px)] sm:grid-cols-2">
-          <div className={i % 2 ? '' : 'sm:order-2'}><h2 className="text-[clamp(30px,3.5vw,62px)]">{x.title}</h2><p className="mt-5.5">{x.body}</p></div>
-          <Reveal className="grid place-items-center aspect-6/5 overflow-hidden rounded-card bg-accent-tint"><img className="size-full object-contain p-[6%]" src={x.img} alt="" loading="lazy" /></Reveal>
-        </section>
-      ))}
-      <Points title={s.pointsTitle} items={s.points} />
-      <Gallery tabs={s.tabs} title="In Action With Creative Work" />
-      {s.quote ? (
-        <section className="section">
-          <div className="on-dark rounded-card bg-black text-white p-[clamp(26px,4vw,70px)]">
-            <FillText className="big dark">Every project is different, so we price this one around yours. Tell us what you need and get a free estimation.</FillText>
-            <Btn className="mt-9" to={ask}>Get a Free Quote</Btn>
-          </div>
-        </section>
-      ) : <Packages tabs={s.packages} title={s.packagesTitle} />}
+      {s.flow.map((b, i) => { const B = blocks[b.t]; return <B key={i} {...b} ask={ask} /> })}
       <Faq items={s.faqs || serviceFaqs} />
     </>
   )
