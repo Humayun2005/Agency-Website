@@ -26,7 +26,7 @@ export function About() {
           <p className="mt-5.5">Our targeted digital marketing efforts drive traffic and turn visitors into loyal customers. Let’s build your online authority.</p>
           <Btn className="mt-7" to="/contact">Let’s Talk</Btn>
         </div>
-        <Reveal className="grid place-items-center aspect-6/5 overflow-hidden rounded-card bg-soft"><img className="max-w-full max-h-full p-[6%]" src="/images/ABOUT-12-1.webp" alt="Samples of Northlane logos and websites" /></Reveal>
+        <Reveal className="grid place-items-center aspect-6/5 overflow-hidden rounded-card glass"><img className="max-w-full max-h-full p-[6%]" src="/images/ABOUT-12-1.webp" alt="Samples of Northlane logos and websites" /></Reveal>
       </section>
       <section className="section">
         <div className="grid sm:grid-cols-3 gap-gap">
@@ -41,7 +41,7 @@ export function About() {
           <p className="mt-5.5">What started as a small team of passionate designers has now grown into a full service digital agency trusted locally. With years of combined expertise in logo designing services, web development, SEO, branding, and affordable social media marketing, we have transformed countless offline businesses into professional digital identities.</p>
           <p className="mt-5.5">We believe every company deserves to grow, be recognized and remembered. That is why we work on projects that don’t just make your company look good but also build trust, drive engagement, and generate growth.</p>
         </div>
-        <Reveal className="grid place-items-center aspect-6/5 overflow-hidden rounded-card bg-soft"><img className="max-w-full max-h-full p-[6%]" src="/images/image-6.webp" alt="Two Northlane team members reviewing a design on a tablet" loading="lazy" /></Reveal>
+        <Reveal className="grid place-items-center aspect-6/5 overflow-hidden rounded-card glass"><img className="max-w-full max-h-full p-[6%]" src="/images/image-6.webp" alt="Two Northlane team members reviewing a design on a tablet" loading="lazy" /></Reveal>
       </section>
       <section className="section">
         <h2>Mission &amp; <span className="text-accent">Vision</span></h2>
@@ -128,7 +128,7 @@ export function Blogs() {
   )
 }
 
-const card = 'p-7 rounded-box bg-soft wrap-anywhere leading-[1.4] transition-colors hover:bg-accent hover:text-ink'
+const card = 'p-7 rounded-box glass wrap-anywhere leading-[1.4] transition-colors hover:bg-accent hover:text-ink'
 const cap = 'block mb-2.5 sm:mb-10 text-[16px]'
 
 export function Contact() {

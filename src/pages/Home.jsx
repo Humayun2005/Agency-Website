@@ -83,7 +83,7 @@ export default function Home() {
           {selectedWork.map((w, i) => (
             <Link key={w.title} to={`/portfolio?tab=${encodeURIComponent(w.tab)}`} className={`group relative h-[92vw] sm:h-[clamp(300px,40vw,680px)] overflow-hidden rounded-card bg-soft ${['sm:col-span-13', 'sm:col-span-7', 'sm:col-span-full'][i] || 'sm:col-span-10'}`}>
               {w.strip ? <span className="grid grid-cols-3 sm:grid-cols-5 gap-[1.6vw] h-[130%] px-[1.6vw] -rotate-6 scale-112">{w.strip.map((s) => <img key={s} className="size-full object-cover object-top rounded-[14px] max-sm:nth-[n+4]:hidden transition-[object-position] duration-3000 group-hover:object-[0_45%]" src={s} alt="" loading="lazy" />)}</span> : <img className="panel size-full object-contain p-[8%] pb-24 transition-[scale] duration-800 ease-out-soft group-hover:scale-105" src={w.img} alt="" loading="lazy" />}
-              <span className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 flex flex-wrap items-center justify-between gap-2.5 px-4.5 py-3.5 sm:py-3 sm:pl-6.5 sm:pr-3.5 rounded-3xl sm:rounded-full bg-deep/95"><strong className="font-medium text-[clamp(18px,1.5vw,24px)]">{w.title}</strong><span className="flex flex-wrap gap-1.5">{w.tags.map((t) => <i key={t} className="px-3.25 py-1 rounded-full border border-white/45 text-[14px] not-italic">{t}</i>)}</span></span>
+              <span className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 flex flex-wrap items-center justify-between gap-2.5 px-4.5 py-3.5 sm:py-3 sm:pl-6.5 sm:pr-3.5 rounded-3xl sm:rounded-full glass frost"><strong className="font-medium text-[clamp(18px,1.5vw,24px)]">{w.title}</strong><span className="flex flex-wrap gap-1.5">{w.tags.map((t) => <i key={t} className="px-3.25 py-1 rounded-full border border-white/45 text-[14px] not-italic">{t}</i>)}</span></span>
             </Link>
           ))}
         </div>
@@ -94,7 +94,7 @@ export default function Home() {
       <section className="section">
         <FillText className="big lg:indent-[28vw] lg:max-w-[84vw]">Designing websites that convert visitors into customers. We’re Northlane, and we transform your ideas into a powerful business.</FillText>
         <div className="grid sm:grid-cols-2 items-center gap-11 mt-[clamp(40px,6vw,100px)] mb-[clamp(40px,5vw,80px)]">
-          <Reveal className="grid place-items-center p-7.5 rounded-card bg-soft"><img className="max-w-full" src="/images/image-6.webp" alt="Two Northlane team members reviewing a design on a tablet" loading="lazy" /></Reveal>
+          <Reveal className="grid place-items-center p-7.5 rounded-card glass"><img className="max-w-full" src="/images/image-6.webp" alt="Two Northlane team members reviewing a design on a tablet" loading="lazy" /></Reveal>
           <div>
             <p className="mb-6 leading-[1.8]">Northlane Design Agency is based out of Dover, Delaware. We build solid businesses by creating custom logo designs and professional websites so your business can gain trust and credibility. Our web design experts go beyond templates and create websites that communicate your vision and objectives with clarity.</p>
             <p className="mb-6 leading-[1.8]">Whether you’re a startup business aiming to create local awareness or an already established business working to get more clients, we will ensure your company’s identity reflects professionalism, creativity, and reliability.</p>

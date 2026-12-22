@@ -27,7 +27,7 @@ function Pack({ p }) {
   const [all, setAll] = useState(false)
   const items = all ? p.items : p.items.slice(0, 8)
   return (
-    <article className="flex flex-col p-7 rounded-box border border-line bg-deep transition-colors duration-300 hover:border-accent hover:bg-soft">
+    <article className="flex flex-col p-7 rounded-box glass transition-colors duration-300 hover:border-accent hover:bg-accent/8">
       <h3>{p.name}</h3>
       <p className="my-3.5 text-[clamp(46px,4vw,70px)] leading-[1.1] tracking-[-.04em] text-accent">{p.old && <del className="mr-3 text-[.42em] tracking-normal text-mute">{p.old}</del>}{p.price}</p>
       {p.note && <p className="mb-3 text-[16px] leading-[1.4] text-mute">{p.note}</p>}
@@ -52,12 +52,12 @@ export function Gallery({ tabs = Object.keys(gallery), title, initial, eyebrow }
       {tabs.length > 1 && <Tabs tabs={tabs} value={tab} onChange={setTab} label="Portfolio category" />}
       <div className={`grid grid-cols-2 sm:grid-cols-3 gap-gap mt-8 ${sites ? 'lg:grid-cols-4' : 'lg:grid-cols-6'}`} key={tab}>
         {items.map((src, i) => (
-          <button key={src} type="button" className={`group overflow-hidden rounded-[18px] sm:rounded-box border-4 border-deep bg-soft transition-colors hover:border-accent ${sites ? 'aspect-6/5' : 'aspect-square'}`} onClick={() => { setAt(i); dlg.current.showModal() }} aria-label={`Open ${tab} sample ${i + 1}`}>
+          <button key={src} type="button" className={`group overflow-hidden rounded-[18px] sm:rounded-box border border-white/20 bg-soft shadow-[0_24px_48px_-28px_#000] transition-colors hover:border-accent ${sites ? 'aspect-6/5' : 'aspect-square'}`} onClick={() => { setAt(i); dlg.current.showModal() }} aria-label={`Open ${tab} sample ${i + 1}`}>
             <img className={`size-full object-cover ${sites ? 'object-top transition-[object-position] duration-4000 group-hover:object-bottom' : 'transition-[scale] duration-600 group-hover:scale-104'}`} src={src} alt="" loading="lazy" />
           </button>
         ))}
       </div>
-      <dialog ref={dlg} className="open:flex flex-col w-[min(700px,94vw)] max-h-[92vh] rounded-box bg-deep text-white" aria-label={`${tab} sample`} onClose={() => setAt(null)}
+      <dialog ref={dlg} className="open:flex flex-col w-[min(700px,94vw)] max-h-[92vh] rounded-box glass frost text-white" aria-label={`${tab} sample`} onClose={() => setAt(null)}
         onKeyDown={(e) => { if (at === null) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         {at !== null && (
@@ -105,7 +105,7 @@ export function ServiceTrack() {
           </div>
           <div className="flex gap-3.5 px-gut pt-1 pb-2.5 max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory scroll-px-gut scrollbar-none lg:gap-10 lg:p-0">
             {services.map((s) => (
-              <Link key={s.slug} to={`/${s.slug}`} className="group relative flex-[0_0_min(340px,80vw)] snap-start p-6.5 rounded-box border border-line bg-soft transition-colors duration-300 hover:bg-accent hover:text-ink lg:flex-none lg:w-[clamp(330px,29vw,480px)] lg:p-7.5">
+              <Link key={s.slug} to={`/${s.slug}`} className="group relative flex-[0_0_min(340px,80vw)] snap-start p-6.5 rounded-box glass transition-colors duration-300 hover:bg-accent hover:bg-none hover:text-ink lg:flex-none lg:w-[clamp(330px,29vw,480px)] lg:p-7.5">
                 <h3 className="text-[clamp(26px,2.5vw,42px)]">{s.name}{s.isNew && <em className="badge group-hover:bg-ink group-hover:text-white">New</em>}</h3>
                 <ul className="mt-6.5 text-[18px] lg:text-[21px] leading-[1.75]">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>
                 <Arrow className="absolute right-7 bottom-7 size-7" />
@@ -134,7 +134,7 @@ export function Reviews() {
       </div>
       <div className="flex gap-gap mt-10 -mx-gut px-gut py-1 overflow-x-auto snap-x snap-mandatory scroll-px-gut scrollbar-none" ref={row} tabIndex="0" role="region" aria-label="Client reviews">
         {reviews.map(([n, t]) => (
-          <figure key={n} className="flex-[0_0_min(560px,84vw)] snap-start flex flex-col justify-between gap-10 p-[clamp(26px,2.6vw,44px)] rounded-card bg-soft">
+          <figure key={n} className="flex-[0_0_min(560px,84vw)] snap-start flex flex-col justify-between gap-10 p-[clamp(26px,2.6vw,44px)] rounded-card glass">
             <blockquote className="text-[clamp(18px,1.45vw,23px)] leading-[1.5]">“{t}”</blockquote>
             <figcaption className="flex items-center gap-3.5 leading-[1.3]"><b className="grid place-items-center size-12 rounded-full bg-accent text-ink font-medium" aria-hidden="true">{n[0]}</b><span>{n}<small className="block text-[15px] text-mute">Google review</small></span></figcaption>
           </figure>
@@ -167,7 +167,7 @@ export function Points({ eyebrow, title, text, items }) {
       {text && <p className="max-w-[88ch] mt-4 text-ash">{text}</p>}
       <ul className="grid gap-gap mt-8 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([t, d]) => (
-          <Reveal as="li" key={t} className="p-6 rounded-box border border-line bg-soft">
+          <Reveal as="li" key={t} className="p-6 rounded-box glass">
             <h3 className="text-[clamp(19px,1.5vw,25px)] text-accent">{t}</h3>
             <p className="mt-2 text-[17px] leading-[1.5] text-ash">{d}</p>
           </Reveal>
@@ -186,7 +186,7 @@ export function Steps({ eyebrow, title, items }) {
       <h2 className={head}><Hi>{title}</Hi></h2>
       <ol className="grid gap-gap mt-8 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([t, d], i) => (
-          <Reveal as="li" key={t} className="p-6 rounded-box border border-line bg-soft">
+          <Reveal as="li" key={t} className="p-6 rounded-box glass">
             <div className="flex items-center justify-between"><img className="size-18" src={`/images/step-${stepIcon[i]}.webp`} alt="" loading="lazy" /><b className="font-medium tracking-wide text-accent">STEP {i + 1}</b></div>
             <h3 className="mt-5 text-[clamp(19px,1.5vw,25px)]">{t}</h3>
             <p className="mt-2 text-[17px] leading-[1.5] text-ash">{d}</p>
@@ -197,7 +197,7 @@ export function Steps({ eyebrow, title, items }) {
   )
 }
 
-const trust = 'flex items-center gap-2 h-15 px-4.5 py-2.5 rounded-2xl border border-line bg-deep/70 text-white'
+const trust = 'flex items-center gap-2 h-15 px-4.5 py-2.5 rounded-2xl glass text-white'
 
 export const Trust = ({ className = '' }) => (
   <div className={`flex flex-wrap items-center gap-3 ${className}`}>

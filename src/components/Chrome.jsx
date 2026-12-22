@@ -85,7 +85,7 @@ export function Header() {
   }, [])
 
   return (
-    <header className={`sticky top-0 z-100 flex items-center justify-between h-header px-gut bg-page border-b border-line/60 transition-transform duration-350 ${hidden && !open && !mega ? '-translate-y-full' : ''}`}>
+    <header className={`sticky top-0 z-100 flex items-center justify-between h-header px-gut border-b border-white/12 before:absolute before:inset-0 before:-z-1 before:bg-page/70 before:backdrop-blur-xl before:shadow-[inset_0_1px_0_rgb(255_255_255/.14)] transition-transform duration-350 ${hidden && !open && !mega ? '-translate-y-full' : ''}`}>
       <Link to="/"><img className="h-10.5 sm:h-13 w-auto" src="/images/logo-light.webp" width="1200" height="329" alt="Northlane Design Agency, home" /></Link>
       <nav id="nav" aria-label="Main" className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-header max-lg:h-[calc(100dvh-var(--header-h))] max-lg:flex-col max-lg:overflow-y-auto max-lg:bg-page max-lg:px-gut max-lg:pt-2.5 max-lg:pb-10 max-lg:text-[28px] max-lg:transition-[opacity,visibility] max-lg:duration-250 flex lg:items-center lg:gap-[clamp(18px,2.3vw,38px)] lg:text-[17px] ${open ? '' : 'max-lg:invisible max-lg:opacity-0'}`}>
         {links.map(([to, label]) => label ? (
@@ -97,7 +97,7 @@ export function Header() {
               <svg className={`transition-[rotate] duration-250 ${mega ? 'rotate-180' : ''}`} width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
             </button>
             <div id="mega" className={`lg:absolute lg:inset-x-0 lg:top-full lg:px-gut lg:transition-[opacity,visibility] lg:duration-200 ${mega ? '' : 'max-lg:hidden lg:invisible lg:opacity-0'}`}>
-              <div className="grid gap-4.5 my-3.5 p-6 rounded-box border border-line bg-deep text-[17px] lg:grid-cols-3 lg:gap-7 lg:my-0 lg:px-10 lg:py-9">
+              <div className="grid gap-4.5 my-3.5 p-6 rounded-box glass frost text-[17px] lg:grid-cols-3 lg:gap-7 lg:my-0 lg:px-10 lg:py-9">
                 {serviceGroups.map((g) => (
                   <div key={g}>
                     <p className="mb-2 text-mute">{g}</p>
@@ -125,7 +125,7 @@ export function Header() {
 export function FloatingChat() {
   return (
     <a className="fixed right-3.5 bottom-3.5 sm:right-5 sm:bottom-5 z-60 grid justify-items-end gap-2.5" href={site.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">
-      <span className="max-sm:hidden px-4 py-2.5 rounded-[10px] border border-line bg-deep text-[15px] leading-[1.4]">Hi! Let’s Chat 😀</span>
+      <span className="max-sm:hidden px-4 py-2.5 rounded-[10px] glass frost text-[15px] leading-[1.4]">Hi! Let’s Chat 😀</span>
       <b className="grid place-items-center size-14.5 rounded-full bg-[#1fa855] text-white">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300v-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300c-.9.900-1.200 2.200-.3 3.700a9.600 9.600 0 0 0 4 3.900c2.200 1 2.800.8 3.700.7.6-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200l-.4-.2Z" /></svg>
       </b>
@@ -147,7 +147,7 @@ export function OfferPopup() {
     return () => clearTimeout(id)
   }, [pathname])
   return (
-    <dialog ref={ref} className="w-[min(980px,94vw)] max-h-[94vh] rounded-[26px] sm:rounded-[36px] border border-line bg-deep text-white" aria-labelledby="offer-title" onClick={(e) => e.target === ref.current && ref.current.close()}>
+    <dialog ref={ref} className="w-[min(980px,94vw)] max-h-[94vh] rounded-[26px] sm:rounded-[36px] glass frost text-white" aria-labelledby="offer-title" onClick={(e) => e.target === ref.current && ref.current.close()}>
       <div className="relative grid sm:grid-cols-[1fr_1.2fr]">
         <button type="button" className="absolute right-4 top-3.5 z-1 size-11 rounded-full text-[32px] leading-none hover:bg-soft" aria-label="Close offer" onClick={() => ref.current.close()}>×</button>
         <div className="flex items-center justify-between gap-3.5 py-5 pl-6.5 pr-17 bg-accent text-ink text-[16px] sm:flex-col sm:items-start sm:gap-0 sm:p-10 sm:text-[22px]">

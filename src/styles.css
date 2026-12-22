@@ -10,16 +10,16 @@
   --breakpoint-xl: 1201px;
 
   /* Colours come from the Northlane logo: teal-green, green, and the lighter highlight green */
-  --color-page: #0d4e4b;
-  --color-deep: #073636; /* footer, menus, dark cards */
-  --color-soft: #0a4343; /* raised cards */
-  --color-ink: #073636; /* text on green or white */
+  --color-page: #07292b;
+  --color-deep: #041b1d; /* footer, menus, dark cards */
+  --color-soft: #0d3b3b; /* raised cards */
+  --color-ink: #041b1d; /* text on green or white */
   --color-green: #0f9d68;
-  --color-accent: #66e3a8;
-  --color-accent-hover: #8deec2;
-  --color-ash: #dcebe6; /* body text */
-  --color-mute: #b9d3cc; /* small notes */
-  --color-line: #2c7a6e;
+  --color-accent: #45c98a;
+  --color-accent-hover: #6fdca6;
+  --color-ash: #cde0da; /* body text */
+  --color-mute: #b4cec7; /* small notes */
+  --color-line: #215650;
 
   --spacing-gut: clamp(18px, 3vw, 60px);
   --spacing-gap: clamp(10px, 1.1vw, 18px);
@@ -50,14 +50,23 @@
 @layer base {
   :root { --header-h: 70px; color-scheme: dark; }
   @variant sm { :root { --header-h: 82px; } }
-  body { background: linear-gradient(#0d4e4b, #0d564e) fixed var(--color-page); @apply text-white antialiased overflow-x-clip leading-[1.6]; font-size: clamp(16px, 1.25vw, 20px); }
+  html { @apply bg-page; }
+  body { @apply text-white antialiased overflow-x-clip leading-[1.6]; font-size: clamp(16px, 1.25vw, 20px); }
   body.lock, html:has(dialog[open]) { @apply overflow-hidden; }
   h1, h2, h3 { @apply font-normal tracking-[-.025em] text-balance; }
   h2 { @apply text-h2; }
   h3 { @apply text-h3; }
   button, summary { @apply cursor-pointer; }
-  dialog { @apply m-auto text-inherit backdrop:bg-[#031c1c]/85; }
+  dialog { @apply m-auto text-inherit backdrop:bg-[#020f10]/85; }
   :focus-visible { @apply outline-3 outline-offset-3 outline-accent; }
+}
+
+/* soft teal light behind the page, for the glass to catch */
+@layer base {
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(50% 55% at 95% 10%, rgb(13 100 86 / .35), transparent), radial-gradient(45% 55% at 0% 85%, rgb(13 86 78 / .4), transparent);
+  }
 }
 
 /* ---------- Pieces shared by many pages ---------- */
@@ -74,15 +83,30 @@
   .badge { @apply inline-block align-middle ml-2.5 px-2.25 py-0.75 rounded-full bg-accent text-ink text-[12px] leading-[1.2] font-medium tracking-normal not-italic; }
   .big { @apply leading-[1.22] tracking-[-.025em]; font-size: clamp(28px, 4.2vw, 74px); }
   .err { @apply mt-2 text-[15px] leading-[1.4] text-[#ff9b9b]; }
-  .panel { @apply rounded-card border border-line; background: linear-gradient(120deg, var(--color-deep), #0f5c4a 130%); }
+  /* Glass: see-through teal, a bright top edge and a soft diagonal shine, like a mirror */
+  .glass, .panel {
+    border: 1px solid rgb(190 255 230 / .17);
+    background-image:
+      linear-gradient(115deg, rgb(255 255 255 / .12), rgb(255 255 255 / .03) 26%, transparent 50%, rgb(255 255 255 / .05) 78%, transparent),
+      linear-gradient(160deg, rgb(20 120 105 / .3), rgb(13 86 78 / .24));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 -1px 0 rgb(255 255 255 / .06), 0 24px 48px -28px rgb(0 0 0 / .7);
+  }
+  .panel { @apply rounded-card; }
+  /* glass that floats over content also blurs what is behind it */
+  .frost { @apply bg-deep/80 backdrop-blur-xl backdrop-saturate-150; }
   .glow { background: radial-gradient(55% 70% at 88% 25%, rgb(15 157 104 / .5), transparent); }
 
   /* text that fills in on scroll */
-  .fill span { @apply text-[#5f9a90] transition-colors duration-250; }
+  .fill span { @apply text-[#4a7770] transition-colors duration-250; }
   .fill .on { @apply text-inherit; }
   .plus { background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* green text needs to be a little brighter on glass to stay readable */
+@layer utilities {
+  :is(.glass, .panel) .text-accent:not(:hover) { color: #6fdca6; }
 }

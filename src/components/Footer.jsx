@@ -9,7 +9,7 @@ const head = 'mb-4 text-[26px]'
 
 export default function Footer({ showForm }) {
   return (
-    <footer className="mt-10 border-t border-line px-gut pt-[clamp(60px,7vw,130px)] pb-7.5 bg-deep rounded-t-card">
+    <footer className="mt-10 border-t border-white/20 px-gut pt-[clamp(60px,7vw,130px)] pb-7.5 bg-deep/75 rounded-t-card">
       {showForm && (
         <section id="quote">
           <Words className="max-w-[13em]">Begin Your Digital Journey With *Northlane Design Agency*</Words>
