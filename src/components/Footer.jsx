@@ -45,7 +45,7 @@ export default function Footer({ showForm }) {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 mt-15 pt-6.5 pb-15 sm:pb-0 sm:pr-22.5 border-t border-line text-[15px]">
-        <img className="h-10 w-auto" src="/images/logo-light.webp" alt="Northlane Design Agency" loading="lazy" />
+        <img className="h-14 w-auto" src="/images/logo-light.webp" alt="Northlane Design Agency" loading="lazy" />
         <p>© Copyright 2026. All Rights Reserved</p>
         <p><Link className="mr-6 hover:underline" to="/privacy-policy">Privacy Policy</Link><Link className="mr-6 hover:underline" to="/terms-and-conditions">Terms Of Use</Link></p>
         <img className="h-6.5 w-auto" src="/images/download-11.webp" alt="We accept Visa, American Express, Mastercard, Discover and PayPal" loading="lazy" />

@@ -9,17 +9,17 @@
   --breakpoint-lg: 1001px;
   --breakpoint-xl: 1201px;
 
-  /* Colours come from the Northlane logo: navy, green, and the lighter highlight green */
-  --color-page: #0b1f3a;
-  --color-deep: #071629; /* footer, menus, dark cards */
-  --color-soft: #122c4e; /* raised cards */
-  --color-ink: #071629; /* text on green or white */
+  /* Colours come from the Northlane logo: teal-green, green, and the lighter highlight green */
+  --color-page: #0d4e4b;
+  --color-deep: #073636; /* footer, menus, dark cards */
+  --color-soft: #0a4343; /* raised cards */
+  --color-ink: #073636; /* text on green or white */
   --color-green: #0f9d68;
-  --color-accent: #45c98a;
-  --color-accent-hover: #6fdca6;
-  --color-ash: #cbd7e4; /* body text */
-  --color-mute: #a3b5c9; /* small notes */
-  --color-line: #2a4568;
+  --color-accent: #66e3a8;
+  --color-accent-hover: #8deec2;
+  --color-ash: #dcebe6; /* body text */
+  --color-mute: #b9d3cc; /* small notes */
+  --color-line: #2c7a6e;
 
   --spacing-gut: clamp(18px, 3vw, 60px);
   --spacing-gap: clamp(10px, 1.1vw, 18px);
@@ -48,15 +48,15 @@
 @custom-variant pressed (&[aria-pressed='true']);
 
 @layer base {
-  :root { --header-h: 66px; color-scheme: dark; }
-  @variant sm { :root { --header-h: 74px; } }
-  body { @apply bg-page text-white antialiased overflow-x-clip leading-[1.6]; font-size: clamp(16px, 1.25vw, 20px); }
+  :root { --header-h: 70px; color-scheme: dark; }
+  @variant sm { :root { --header-h: 82px; } }
+  body { background: linear-gradient(#0d4e4b, #0d564e) fixed var(--color-page); @apply text-white antialiased overflow-x-clip leading-[1.6]; font-size: clamp(16px, 1.25vw, 20px); }
   body.lock, html:has(dialog[open]) { @apply overflow-hidden; }
   h1, h2, h3 { @apply font-normal tracking-[-.025em] text-balance; }
   h2 { @apply text-h2; }
   h3 { @apply text-h3; }
   button, summary { @apply cursor-pointer; }
-  dialog { @apply m-auto text-inherit backdrop:bg-[#030b16]/85; }
+  dialog { @apply m-auto text-inherit backdrop:bg-[#031c1c]/85; }
   :focus-visible { @apply outline-3 outline-offset-3 outline-accent; }
 }
 
@@ -74,11 +74,11 @@
   .badge { @apply inline-block align-middle ml-2.5 px-2.25 py-0.75 rounded-full bg-accent text-ink text-[12px] leading-[1.2] font-medium tracking-normal not-italic; }
   .big { @apply leading-[1.22] tracking-[-.025em]; font-size: clamp(28px, 4.2vw, 74px); }
   .err { @apply mt-2 text-[15px] leading-[1.4] text-[#ff9b9b]; }
-  .panel { @apply rounded-card border border-line; background: linear-gradient(120deg, var(--color-deep), #0d3b48 130%); }
+  .panel { @apply rounded-card border border-line; background: linear-gradient(120deg, var(--color-deep), #0f5c4a 130%); }
   .glow { background: radial-gradient(55% 70% at 88% 25%, rgb(15 157 104 / .5), transparent); }
 
   /* text that fills in on scroll */
-  .fill span { @apply text-[#4d6888] transition-colors duration-250; }
+  .fill span { @apply text-[#5f9a90] transition-colors duration-250; }
   .fill .on { @apply text-inherit; }
   .plus { background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; }
 }

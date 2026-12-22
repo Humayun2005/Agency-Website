@@ -24,7 +24,7 @@ export function Loader() {
   if (gone) return null
   return (
     <div className={`fixed inset-0 z-150 grid place-content-center bg-page transition-transform duration-600 ease-[cubic-bezier(.7,0,.2,1)] ${n === 100 ? '-translate-y-full' : ''}`} aria-hidden="true">
-      <img className="w-[min(300px,60vw)]" src="/images/logo-light.webp" alt="" />
+      <img className="w-[min(360px,68vw)]" src="/images/logo-light.webp" alt="" />
       <p className="absolute right-gut bottom-2.5 text-[clamp(80px,14vw,200px)] leading-none tracking-[-.05em] tabular-nums text-accent">{n}%</p>
     </div>
   )
@@ -86,7 +86,7 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-100 flex items-center justify-between h-header px-gut bg-page border-b border-line/60 transition-transform duration-350 ${hidden && !open && !mega ? '-translate-y-full' : ''}`}>
-      <Link to="/"><img className="h-9 sm:h-11 w-auto" src="/images/logo-light.webp" width="900" height="247" alt="Northlane Design Agency, home" /></Link>
+      <Link to="/"><img className="h-10.5 sm:h-13 w-auto" src="/images/logo-light.webp" width="1200" height="329" alt="Northlane Design Agency, home" /></Link>
       <nav id="nav" aria-label="Main" className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-header max-lg:h-[calc(100dvh-var(--header-h))] max-lg:flex-col max-lg:overflow-y-auto max-lg:bg-page max-lg:px-gut max-lg:pt-2.5 max-lg:pb-10 max-lg:text-[28px] max-lg:transition-[opacity,visibility] max-lg:duration-250 flex lg:items-center lg:gap-[clamp(18px,2.3vw,38px)] lg:text-[17px] ${open ? '' : 'max-lg:invisible max-lg:opacity-0'}`}>
         {links.map(([to, label]) => label ? (
           <NavLink key={to} to={to} className={({ isActive }) => `${item} ${isActive ? 'text-accent' : ''}`}>{label}</NavLink>
