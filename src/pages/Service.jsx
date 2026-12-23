@@ -1,7 +1,7 @@
 import { logoTabs, serviceFaqs, site } from '../data.js'
 import { useTitle } from '../hooks.js'
 import { Btn, Eyebrow, Faq, Hi, Reveal, Words } from '../components/ui.jsx'
-import { Cycle, Gallery, PackRows, Points, Showcase, Trust } from '../components/Blocks.jsx'
+import { Cycle, Gallery, Packages, Points, Showcase, TextRows, Trust } from '../components/Blocks.jsx'
 import { arts } from '../components/Art.jsx'
 
 const two = 'section grid items-center gap-[clamp(28px,4vw,70px)] sm:grid-cols-2'
@@ -52,13 +52,14 @@ export default function Service({ service: s }) {
         <Words as="h1" className="text-[clamp(44px,8.6vw,168px)] leading-[1.06] tracking-[-.045em]">{full}</Words>
         <p className="mt-[clamp(18px,2.4vw,40px)] max-w-[62em] text-[clamp(18px,1.75vw,30px)] leading-[1.45]"><strong className="font-medium text-accent">{s.h1}.</strong> {s.intro}</p>
       </section>
-      <Showcase wall={s.wall} sites={s.sites} img={s.wall ? null : s.img} art={s.art} />
+      <Showcase wall={s.wall} sites={s.sites} img={s.img} art={s.art} photo={s.photo} />
       <section className="section text-center py-[clamp(56px,8vw,150px)]">
         <Words className="max-w-[17em] mx-auto text-[clamp(34px,5vw,92px)] leading-[1.12]">{s.title}</Words>
         <div className="flex flex-wrap justify-center gap-3 mt-8"><Btn to={ask}>{`Get a Free ${s.name} Quote`}</Btn><Btn ghost to={site.whatsapp}>Let’s Talk</Btn></div>
         <Trust className="justify-center mt-9" />
       </section>
-      <PackRows {...s.packs} ask={ask} />
+      <TextRows {...s.rows} />
+      <Packages eyebrow={s.packs.k} title={s.packs.title} intro={s.packs.body} tabs={[s.packs.tab]} />
       <Cycle {...s.cycle} />
       {s.flow.map((b, i) => { const B = blocks[b.t]; return <B key={i} {...b} ask={ask} /> })}
       <Faq items={s.faqs || serviceFaqs} />

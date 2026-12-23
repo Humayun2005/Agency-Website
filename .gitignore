@@ -1,3 +1,7 @@
 node_modules
 dist
 .env.local
+
+# WordPress theme (kept on this computer only)
+/wordpress/
+*.zip

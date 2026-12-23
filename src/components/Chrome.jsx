@@ -99,13 +99,13 @@ export function Header() {
               <svg className={`transition-[rotate] duration-250 ${mega ? 'rotate-180' : ''}`} width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
             </button>
             <div id="mega" className={`lg:absolute lg:inset-x-0 lg:top-full lg:px-gut lg:transition-[opacity,visibility] lg:duration-200 ${mega ? '' : 'max-lg:hidden lg:invisible lg:opacity-0'}`}>
-              <div className="grid gap-4.5 my-3.5 p-6 rounded-box glass frost text-[17px] lg:grid-cols-3 lg:gap-7 lg:my-0 lg:px-10 lg:py-9">
+              <div className="grid gap-4.5 my-3.5 p-6 rounded-box glass frost text-[17px] lg:grid-cols-[1fr_1.2fr_2.1fr] lg:gap-7 lg:my-0 lg:px-10 lg:py-9">
                 {serviceGroups.map((g) => (
                   <div key={g}>
                     <p className="mb-2 text-mute">{g}</p>
-                    {services.filter((s) => s.group === g).map((s) => (
+                    <div className={services.filter((s) => s.group === g).length > 6 ? 'lg:columns-2' : ''}>{services.filter((s) => s.group === g).map((s) => (
                       <Link key={s.slug} className="block py-2 text-[21px] leading-[1.3] hover:text-accent" to={`/${s.slug}`} onClick={() => setMega(false)}>{s.name}{s.isNew && <em className="badge">New</em>}</Link>
-                    ))}
+                    ))}</div>
                   </div>
                 ))}
                 <Link className="col-span-full border-t border-line pt-5 text-accent hover:text-white" to="/services" onClick={() => setMega(false)}>Explore all services</Link>

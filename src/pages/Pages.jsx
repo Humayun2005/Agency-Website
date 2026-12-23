@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { logoTabs, serviceFaqs, serviceGroups, services, site } from '../data.js'
+import { bookTabs, logoTabs, mainTabs, serviceFaqs, serviceGroups, services, site } from '../data.js'
 import blogs from '../blogs.json'
 import legal from '../legal.json'
 import { useTitle } from '../hooks.js'
@@ -79,16 +79,8 @@ export function Pricing() {
   return (
     <>
       <Head title="Where *Affordability* Meets Excellence" text="Get the best value for your investment." />
-      <Packages />
-      <section className="section grid items-center gap-[clamp(28px,5vw,90px)] sm:grid-cols-2">
-        {services.filter((s) => s.quote).map((s) => (
-          <div key={s.slug} className="panel p-[clamp(26px,4vw,70px)]">
-            <h2 className="text-[clamp(30px,3.5vw,62px)]">{s.name}</h2>
-            <p className="mt-4 mb-7 text-ash">{s.blurb} Priced around your project.</p>
-            <Btn className="mt-7" to={`/contact?service=${encodeURIComponent(s.name)}`}>Get a Free Quote</Btn>
-          </div>
-        ))}
-      </section>
+      <Packages tabs={mainTabs} />
+      <Packages id="book-packages" tabs={bookTabs} title="Book Publishing *Packages*" intro="Writing, editing, design, printing and marketing for authors. Choose a service to see its packages." />
       <Faq items={serviceFaqs} />
     </>
   )

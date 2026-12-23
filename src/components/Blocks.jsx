@@ -9,10 +9,10 @@ const cols = { 2: '', 3: 'xl:grid-cols-3', 4: 'xl:grid-cols-4' }
 
 const head = 'text-[clamp(30px,3.6vw,64px)]'
 
-export function Packages({ tabs = Object.keys(packages), title, intro, eyebrow }) {
+export function Packages({ tabs, title, intro, eyebrow, id = 'packages' }) {
   const [tab, setTab] = useState(tabs[0])
   return (
-    <section className="section" id="packages">
+    <section className="section" id={id}>
       <Eyebrow>{eyebrow}</Eyebrow>
       {title && <Words className={head}>{title}</Words>}
       {intro && <p className="max-w-[80ch] mt-4 text-ash">{intro}</p>}
@@ -26,15 +26,15 @@ export function Packages({ tabs = Object.keys(packages), title, intro, eyebrow }
 
 const orderLink = (p) => `/contact?package=${encodeURIComponent(`${p.name} (${p.price})`)}`
 
-/* Price, feature list and "show all", shared by the cards and the left/right rows */
-function PackInfo({ p, wide }) {
+/* Price, feature list and "show all" */
+function PackInfo({ p }) {
   const [all, setAll] = useState(false)
   const items = all ? p.items : p.items.slice(0, 8)
   return (
     <>
       <p className="my-3.5 text-[clamp(46px,4vw,70px)] leading-[1.1] tracking-[-.04em] text-accent">{p.old && <del className="mr-3 text-[.42em] tracking-normal text-mute">{p.old}</del>}{p.price}</p>
       {p.note && <p className="mb-3 text-[16px] leading-[1.4] text-mute">{p.note}</p>}
-      <ul className={`mb-5 pt-4 border-t border-line text-[16px] leading-[1.4] ${wide ? 'lg:grid lg:grid-cols-2 lg:gap-x-6 lg:text-[17px]' : ''}`}>{items.map((i) => <li key={i} className={`relative py-1.25 pl-6 before:absolute before:left-0.5 before:top-3 before:size-2 before:rounded-full ${/^No /.test(i) ? 'text-mute before:bg-line' : 'before:bg-accent'}`}>{i}</li>)}</ul>
+      <ul className="mb-5 pt-4 border-t border-line text-[16px] leading-[1.4]">{items.map((i) => <li key={i} className={`relative py-1.25 pl-6 before:absolute before:left-0.5 before:top-3 before:size-2 before:rounded-full ${/^No /.test(i) ? 'text-mute before:bg-line' : 'before:bg-accent'}`}>{i}</li>)}</ul>
       {p.items.length > 8 && <button type="button" className="block -mt-3 mb-3.5 py-2.5 text-left text-[16px] underline underline-offset-4" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show less' : `Show all ${p.items.length} features`}</button>}
     </>
   )
@@ -48,9 +48,10 @@ const Pack = ({ p }) => (
   </article>
 )
 
-/* Picture beside a package: { art }, { img }, { site } screenshot, { quad } four samples, { posts } social posts */
-function RowPic({ art, img, site: shot, quad, posts }) {
+/* Picture beside a paragraph: { photo } fills the frame, { art }, { img }, { site } screenshot, { quad } four samples, { posts } social posts */
+function RowPic({ art, img, site: shot, quad, posts, photo }) {
   const Art = arts[art]
+  if (photo) return <img className="size-full object-cover transition-[scale] duration-800 ease-out-soft group-hover:scale-105" src={photo} alt="" loading="lazy" />
   if (Art) return <Art />
   if (quad) return <div className="grid grid-cols-2 gap-[4%] h-full aspect-square mx-auto">{quad.map((q) => <img key={q} className="size-full min-h-0 object-cover rounded-[18px]" src={q} alt="" loading="lazy" />)}</div>
   if (shot) return <div className="overflow-hidden h-full rounded-[18px] border border-white/20"><img className="size-full object-cover object-top transition-[object-position] duration-4000 group-hover:object-[50%_35%]" src={shot} alt="" loading="lazy" /></div>
@@ -68,19 +69,17 @@ function RowPic({ art, img, site: shot, quad, posts }) {
   return <img className="size-full object-contain" src={img} alt="" loading="lazy" />
 }
 
-/* Packages as rows: picture left, details right, then the other way round */
-export function PackRows({ k, title, body, tab, pics, rows, ask }) {
-  const items = rows || packages[tab]
+/* Paragraphs with a picture: picture left, text right, then the other way round */
+export function TextRows({ k, title, body, items }) {
   return (
-    <section className="section" id="packages">
+    <section className="section">
       <div className="text-center"><Eyebrow>{k}</Eyebrow><Words className={`${head} max-w-[20em] mx-auto`}>{title}</Words><p className="max-w-[80ch] mx-auto mt-4 text-ash">{body}</p></div>
-      {items.map((p, i) => (
-        <article key={p.name} className="grid items-center gap-x-[clamp(28px,6vw,110px)] gap-y-7 mt-[clamp(44px,5.5vw,96px)] sm:grid-cols-2">
-          <Reveal className={`group panel overflow-hidden aspect-4/3 p-[7%] ${i % 2 ? 'sm:order-2' : ''}`}><RowPic {...(p.pic || pics[i])} /></Reveal>
+      {items.map((r, i) => (
+        <article key={r.name} className="grid items-center gap-x-[clamp(28px,6vw,110px)] gap-y-7 mt-[clamp(44px,5.5vw,96px)] sm:grid-cols-2">
+          <Reveal className={`group panel overflow-hidden aspect-4/3 ${r.pic.photo ? '' : 'p-[7%]'} ${i % 2 ? 'sm:order-2' : ''}`}><RowPic {...r.pic} /></Reveal>
           <div>
-            <h3 className="text-[clamp(28px,2.9vw,50px)]">{p.name}</h3>
-            {p.price ? <PackInfo p={p} wide /> : <p className="mt-4 mb-6 text-ash">{p.text}</p>}
-            <Link className="btn" to={p.price ? orderLink(p) : ask}>{p.price ? 'Order Now' : 'Get a Quote'}</Link>
+            <h3 className="text-[clamp(28px,2.9vw,50px)]">{r.name}</h3>
+            <p className="mt-4 leading-[1.7] text-ash">{r.text}</p>
           </div>
         </article>
       ))}
@@ -88,17 +87,18 @@ export function PackRows({ k, title, body, tab, pics, rows, ask }) {
   )
 }
 
-/* Wide picture under the page title: a tilted wall of real work, or one centred picture */
-export function Showcase({ wall, sites, img, art }) {
+/* Wide picture under the page title: a tilted wall of real work, one photo, or one centred picture */
+export function Showcase({ wall, sites, img, art, photo }) {
   const Art = arts[art]
   return (
     <div className="px-gut">
-      <Reveal className={`panel relative overflow-hidden ${wall ? 'h-[clamp(280px,50vw,760px)]' : 'grid place-items-center p-[clamp(20px,3vw,48px)]'}`}>
+      <Reveal className={`panel relative overflow-hidden ${wall || photo ? 'h-[clamp(280px,50vw,760px)]' : 'grid place-items-center p-[clamp(20px,3vw,48px)]'}`}>
         {wall && (
           <div className={`absolute left-1/2 top-1/2 grid gap-[1.6vw] w-[125%] max-sm:w-[190%] -translate-1/2 -rotate-14 ${sites ? 'grid-cols-4' : 'grid-cols-6'}`}>
             {wall.map((q) => <img key={q} className={`w-full rounded-[1.2vw] object-cover object-top nth-[even]:translate-y-[12%] ${sites ? 'aspect-6/5' : 'aspect-square'}`} src={q} alt="" />)}
           </div>
         )}
+        {photo && <img className="size-full object-cover" src={photo} alt="" />}
         {img && <img className="max-w-full max-h-[clamp(260px,42vw,620px)] w-auto h-auto" src={img} alt="" />}
         {Art && <div className="w-full max-w-190"><Art /></div>}
       </Reveal>
@@ -172,7 +172,7 @@ export function ServiceTrack() {
             <p className="max-w-[14em] mt-3.5 text-[18px] lg:mt-0 lg:text-[22px]">No templates. No shortcuts. No nonsense!</p>
           </div>
           <div className="flex gap-3.5 px-gut pt-1 pb-2.5 max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory scroll-px-gut scrollbar-none lg:gap-10 lg:p-0">
-            {services.map((s) => (
+            {services.filter((s) => !s.sub).map((s) => (
               <Link key={s.slug} to={`/${s.slug}`} className="group relative flex-[0_0_min(340px,80vw)] snap-start p-6.5 rounded-box glass transition-colors duration-300 hover:bg-accent hover:bg-none hover:text-ink lg:flex-none lg:w-[clamp(330px,29vw,480px)] lg:p-7.5">
                 <h3 className="text-[clamp(26px,2.5vw,42px)]">{s.name}{s.isNew && <em className="badge group-hover:bg-ink group-hover:text-white">New</em>}</h3>
                 <ul className="mt-6.5 text-[18px] lg:text-[21px] leading-[1.75]">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>

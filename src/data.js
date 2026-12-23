@@ -1,3 +1,5 @@
+import { bookPackages } from './books.js'
+
 export const site = {
   name: 'Northlane Design Agency',
   phone: '+1 (302) 345-3783',
@@ -91,7 +93,15 @@ export const packages = {
     { name: 'SEO Basic', old: '$999', price: '$599', items: ['In-depth Site Analysis', 'Content Duplicacy Check', 'Initial Backlinks analysis', 'Competition Analysis', 'Keyword Research', 'Keywords plan 30', 'Title & Meta Tags Optimization', 'Content Optimization', 'Page Speed Analysis & Optimization', 'HTML Code Cleanup & Optimization', 'Internal Link Structuring & Optimization', 'Robots.txt Creation/Analysis', 'Google & Bing Webmaster Tools Setup', 'Google Analytics Setup & Integration', 'Blog Writing – 2', 'Guest Blog Outreach – 1', 'DOC/PDF Submission', 'Infographic Creation & Distribution (1 every 3rd month)', 'Citation Building', 'Classified Submissions', 'Search Engine Rank Report', 'SEO Reports', 'Monthly Action Plan'] },
     { name: 'SEO Plus', old: '$1899', price: '$999', items: ['Title & Meta Tags Optimization', 'Content Optimization', 'Page Speed Analysis & Optimization', 'HTML Code Cleanup & Optimization', 'Internal Link Structuring & Optimization', 'Robots.txt Creation/Analysis', 'Google & Bing Webmaster Tools Setup', 'Google Analytics Setup & Integration', 'Blog Writing', 'Guest Blog Outreach – 2', 'DOC/PDF Submission', 'Infographic Creation & Distribution (1 every 3rd month)', 'Citation Building', 'Classified Submissions', 'Search Engine Rank Report', 'SEO Reports', 'Monthly Action Plan'] },
   ],
+  'AI Automation': [
+    { name: 'AI Chatbot', price: '$399', items: ['1 Website or WhatsApp Assistant', 'Trained on Your Services & Prices', 'Lead Capture', 'Hand-Over to Your Team', 'Testing With Real Questions', '14 Days of Support'] },
+    { name: 'AI Workflow', price: '$699', items: ['Up to 3 Automated Workflows', 'Connects Up to 4 of Your Tools', 'Lead Follow-Up & Reminders', 'CRM Integration', 'Testing With Real Cases', 'Team Training', '30 Days of Support'] },
+    { name: 'AI Complete', price: '$1,499', items: ['Website & WhatsApp Assistant', 'AI Voice Agent', 'Up to 6 Automated Workflows', 'Appointment Booking', 'CRM Integration', 'Automatic Reports', 'Testing With Real Cases', 'Team Training', '60 Days of Support'] },
+  ],
+  ...bookPackages,
 }
+export const bookTabs = Object.keys(bookPackages)
+export const mainTabs = Object.keys(packages).filter((t) => !bookTabs.includes(t))
 
 export const bundleOffer = {
   old: '$1598',

@@ -12,11 +12,11 @@ import { budgets, contactSchema } from '../contactSchema.js'
 */
 const endpoint = import.meta.env.VITE_FORM_ENDPOINT
 
-/* Which service a package belongs to, so "Order Now" preselects it */
+/* Which service a package belongs to, so "Order Now" preselects it. Other tabs have the service's own name. */
 const tabService = { 'Logo Design': 'Logo Design', 'Website Design': 'Web Design', 'Logo To Website': 'Web Design', 'Branding Kit': 'Branding', '2 in 1 Bundles': 'Logo Design', 'Special Offers': 'Logo Design', 'Social Media': 'Social Media Marketing', SEO: 'SEO Services' }
 const serviceFor = (pack) => {
   const tab = Object.keys(packages).find((t) => packages[t].some((p) => pack.startsWith(`${p.name} (`)))
-  return tab ? tabService[tab] : 'Web Design'
+  return tab ? tabService[tab] || tab : 'Web Design'
 }
 
 const rule = 'min-w-0 pt-8.5 border-t border-line text-[clamp(20px,1.7vw,26px)]'

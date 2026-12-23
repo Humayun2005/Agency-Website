@@ -24,7 +24,8 @@ export default function Footer({ showForm }) {
         </div>
         <div>
           <h3 className={head}>Services</h3>
-          {services.map((s) => <Link key={s.slug} className={link} to={`/${s.slug}`}>{s.name}</Link>)}
+          {services.filter((s) => !s.sub).map((s) => <Link key={s.slug} className={link} to={`/${s.slug}`}>{s.name}</Link>)}
+          <Link className={link} to="/services">All Services</Link>
         </div>
         <div>
           <h3 className={head}>Quick Links</h3>
